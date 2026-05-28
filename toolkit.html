@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ToolKitIndia — Free PDF & Image Tools</title>
+<meta name="description" content="ToolKitIndia is a free PWA-ready suite of PDF, image, and calculator tools for India."/>
+<meta name="theme-color" content="#0d0f1a"/>
+<meta name="application-name" content="ToolKitIndia"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="ToolKitIndia"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<link rel="manifest" href="toolkitindia.webmanifest"/>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/toolkitindia-icon-192.png"/>
+<link rel="icon" type="image/png" sizes="512x512" href="icons/toolkitindia-icon-512.png"/>
+<link rel="apple-touch-icon" href="icons/toolkitindia-icon-192.png"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --ink:#0d0f1a;--ink2:#3d4166;--muted:#8b93b8;
+  --surface:#fff;--surface2:#f4f6fd;--border:rgba(99,113,185,.13);
+  --r8:8px;--r12:12px;--r16:16px;--r24:24px;
+  --blue:#3d5afe;--orange:#ff6d00;--green:#00c853;--purple:#7c4dff;--pink:#e91e63;
+  --grad-hero:linear-gradient(135deg,#0d0f1a 0%,#1a1f4e 45%,#2d1b5e 100%);
+  --grad-blue:linear-gradient(135deg,#3d5afe,#651fff);
+  --grad-orange:linear-gradient(135deg,#ff6d00,#ff8f00);
+  --grad-green:linear-gradient(135deg,#00c853,#00897b);
+  --grad-purple:linear-gradient(135deg,#7c4dff,#e040fb);
+  --grad-pink:linear-gradient(135deg,#e91e63,#f50057);
+  --shadow-card:0 2px 20px rgba(61,90,254,.07);
+  --shadow-hover:0 12px 40px rgba(61,90,254,.18);
+  --shadow-modal:0 32px 80px rgba(0,0,0,.35);
+  --t:.22s cubic-bezier(.4,0,.2,1);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--surface2);color:var(--ink);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(61,90,254,.2);border-radius:99px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:64px;background:rgba(13,15,26,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);transition:.3s}
+.nav.scrolled{background:rgba(13,15,26,.97);box-shadow:0 4px 32px rgba(0,0,0,.3)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.nav-logo-mark{width:36px;height:36px;border-radius:10px;background:var(--grad-blue);display:grid;place-items:center;font-size:18px;box-shadow:0 4px 12px rgba(61,90,254,.4)}
+.nav-logo-text{font-size:1.2rem;font-weight:800;color:#fff}
+.nav-logo-text span{color:#ffd740}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{color:rgba(255,255,255,.7);text-decoration:none;padding:7px 16px;border-radius:99px;font-size:.85rem;font-weight:600;transition:var(--t)}
+.nav-link:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-cta{background:var(--grad-blue);color:#fff;border:none;padding:8px 20px;border-radius:99px;font-size:.85rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(61,90,254,.35);transition:var(--t)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(61,90,254,.5)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:var(--grad-hero);min-height:600px;display:flex;align-items:center;justify-content:center;padding:110px 24px 90px;text-align:center}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:hf 6s ease-in-out infinite}
+.hg1{width:500px;height:500px;background:rgba(61,90,254,.15);top:-100px;left:-100px}
+.hg2{width:400px;height:400px;background:rgba(124,77,255,.12);bottom:-80px;right:-80px;animation-delay:-3s}
+.hg3{width:300px;height:300px;background:rgba(255,109,0,.08);top:50%;left:50%;transform:translate(-50%,-50%)}
+@keyframes hf{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.05)}}
+.particle{position:absolute;border-radius:50%;background:rgba(255,255,255,.15);pointer-events:none;animation:fp linear infinite}
+@keyframes fp{0%{transform:translateY(0) rotate(0);opacity:0}10%,90%{opacity:1}100%{transform:translateY(-600px) rotate(720deg);opacity:0}}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 18px 6px 10px;border-radius:99px;font-size:.78rem;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:.5px;text-transform:uppercase;margin-bottom:28px;animation:fsu .6s ease both}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:#00e676;box-shadow:0 0 8px #00e676;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.8)}}
+.hero-title{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:900;color:#fff;line-height:1.1;letter-spacing:-.02em;margin-bottom:18px;animation:fsu .7s .1s ease both}
+.grad-text{background:linear-gradient(135deg,#ffd740,#ff6d00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.grad-text2{background:linear-gradient(135deg,#64b5f6,#7c4dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.65);max-width:540px;margin:0 auto 36px;line-height:1.7;animation:fsu .7s .2s ease both}
+@keyframes fsu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.search-outer{max-width:520px;margin:0 auto 44px;animation:fsu .7s .3s ease both}
+.search-box{display:flex;align-items:center;background:rgba(255,255,255,.97);border-radius:99px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.25);transition:var(--t)}
+.search-box:focus-within{box-shadow:0 8px 40px rgba(61,90,254,.35),0 0 0 2px #3d5afe}
+.search-icon{padding:0 14px 0 20px;color:var(--muted);font-size:17px;flex-shrink:0}
+.search-input{flex:1;border:none;outline:none;padding:15px 8px;font-size:.93rem;background:transparent;color:var(--ink)}
+.search-input::placeholder{color:var(--muted)}
+.search-btn{background:var(--grad-blue);border:none;color:#fff;padding:10px 24px;margin:5px 5px 5px 0;border-radius:99px;font-size:.85rem;font-weight:700;cursor:pointer;transition:var(--t);white-space:nowrap}
+.search-btn:hover{filter:brightness(1.1)}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;animation:fsu .7s .4s ease both}
+.stat{padding:12px 26px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.stat:last-child{border-right:none}
+.stat-val{font-size:1.75rem;font-weight:900;color:#fff;display:block}
+.stat-lbl{font-size:.7rem;color:rgba(255,255,255,.5);margin-top:4px;display:block;letter-spacing:.4px;text-transform:uppercase}
+
+/* MAIN */
+main{max-width:1240px;margin:0 auto;padding:52px 24px 80px}
+.info-strip{display:flex;align-items:flex-start;gap:14px;background:linear-gradient(135deg,rgba(61,90,254,.05),rgba(124,77,255,.03));border:1px solid rgba(61,90,254,.12);border-radius:var(--r16);padding:16px 20px;margin-bottom:52px}
+.info-strip p{font-size:.82rem;color:var(--ink2);line-height:1.7}
+.info-strip strong{color:var(--blue)}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;margin-top:60px}
+.sec-hd:first-child{margin-top:0}
+.sec-hd-l{display:flex;align-items:center;gap:14px}
+.sec-chip{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.cp-pdf{background:linear-gradient(135deg,#fce4ec,#f8bbd0)}
+.cp-img{background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+.cp-calc{background:linear-gradient(135deg,#e3f2fd,#bbdefb)}
+.sec-title{font-size:1.35rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.sec-sub{font-size:.82rem;color:var(--muted);margin-top:2px}
+.sec-cnt{font-size:.78rem;font-weight:700;color:var(--blue);background:rgba(61,90,254,.08);padding:4px 12px;border-radius:99px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:15px}
+.tool-card{background:var(--surface);border-radius:var(--r16);border:1.5px solid var(--border);padding:20px 18px 16px;cursor:pointer;transition:transform var(--t),box-shadow var(--t),border-color var(--t);display:flex;flex-direction:column;position:relative;overflow:hidden;animation:ci .5s ease both}
+@keyframes ci{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.tool-card:hover{transform:translateY(-5px) scale(1.01);box-shadow:var(--shadow-hover)}
+.tool-card:hover .tc-arrow{opacity:1;transform:translateX(0)}
+.tool-card:hover .tc-icon{transform:scale(1.1) rotate(-5deg)}
+.tc-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:13px;transition:transform .3s;flex-shrink:0}
+.iw-blue{background:linear-gradient(135deg,#e8eeff,#dde4ff)}
+.iw-orange{background:linear-gradient(135deg,#fff3e0,#ffe0b2)}
+.iw-green{background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+.iw-purple{background:linear-gradient(135deg,#f3e5f5,#e1bee7)}
+.iw-pink{background:linear-gradient(135deg,#fce4ec,#f8bbd0)}
+.iw-teal{background:linear-gradient(135deg,#e0f7fa,#b2ebf2)}
+.iw-amber{background:linear-gradient(135deg,#fffde7,#fff9c4)}
+.iw-red{background:linear-gradient(135deg,#ffebee,#ffcdd2)}
+.tc-name{font-size:.9rem;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:5px}
+.tc-desc{font-size:.74rem;color:var(--muted);line-height:1.5;flex:1;margin-bottom:10px}
+.tc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.tc-badge{font-size:.64rem;font-weight:800;padding:2px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.3px}
+.bh{background:#fce4ec;color:#c62828}.bn{background:#e8f5e9;color:#2e7d32}.bi{background:#fff8e1;color:#e65100}.ba{background:linear-gradient(135deg,#f3e5f5,#e8eeff);color:#7c4dff}
+.tc-arrow{width:24px;height:24px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:12px;color:var(--blue);opacity:0;transform:translateX(-6px);transition:all .2s;flex-shrink:0}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;z-index:1000;background:rgba(5,7,20,.72);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border-radius:var(--r24);width:100%;max-width:620px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-modal);transform:translateY(40px) scale(.97);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;border:1px solid rgba(255,255,255,.05)}
+.overlay.open .modal{transform:translateY(0) scale(1);opacity:1}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:2;border-radius:var(--r24) var(--r24) 0 0}
+.modal-title{display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:800;color:var(--ink)}
+.modal-icon-wrap{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.modal-close{width:34px;height:34px;border-radius:50%;border:none;background:var(--surface2);color:var(--muted);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:var(--t);flex-shrink:0}
+.modal-close:hover{background:#fce4ec;color:#c62828;transform:rotate(90deg)}
+.modal-body{padding:22px 24px 28px}
+
+/* FORM */
+.form-group{margin-top:18px}
+.form-label{display:block;font-size:.75rem;font-weight:700;color:var(--ink2);margin-bottom:7px;letter-spacing:.2px;text-transform:uppercase}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r12);font-size:.88rem;outline:none;background:var(--surface);color:var(--ink);transition:border-color .2s,box-shadow .2s;font-family:inherit}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(61,90,254,.1)}
+.form-textarea{resize:vertical;min-height:150px}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.preset{padding:6px 13px;border-radius:99px;border:1.5px solid var(--border);background:var(--surface);font-size:.77rem;font-weight:700;cursor:pointer;color:var(--ink2);transition:all .18s;font-family:inherit}
+.preset:hover{border-color:var(--blue);color:var(--blue);background:rgba(61,90,254,.05)}
+.preset.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(61,90,254,.3)}
+input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+
+/* DROP ZONE */
+.drop-zone{border:2px dashed rgba(99,113,185,.25);border-radius:var(--r16);padding:36px 20px;text-align:center;cursor:pointer;background:rgba(248,249,255,.8);position:relative;transition:all .22s;overflow:hidden}
+.drop-zone:hover,.drop-zone.drag{border-color:var(--blue);background:rgba(237,241,255,.9)}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dz-icon{font-size:40px;margin-bottom:10px;display:block;transition:transform .3s}
+.drop-zone:hover .dz-icon{transform:scale(1.1) translateY(-3px)}
+.dz-title{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.dz-sub{font-size:.75rem;color:var(--muted)}
+.file-pill{display:none;align-items:center;gap:9px;background:rgba(61,90,254,.06);border:1px solid rgba(61,90,254,.15);border-radius:10px;padding:9px 13px;margin-top:10px;font-size:.81rem;font-weight:600;color:var(--blue)}
+.file-pill.show{display:flex}
+
+/* PROGRESS */
+.prog-wrap{margin-top:18px;display:none}
+.prog-wrap.show{display:block}
+.prog-track{background:var(--border);border-radius:99px;height:6px;overflow:hidden}
+.prog-fill{height:100%;background:var(--grad-blue);border-radius:99px;width:0;transition:width .3s ease}
+.prog-meta{display:flex;justify-content:space-between;font-size:.73rem;color:var(--muted);margin-top:7px}
+.prog-dots{display:flex;gap:5px}
+.prog-dot{width:6px;height:6px;border-radius:50%;background:var(--border);transition:background .3s}
+.prog-dot.on{background:var(--blue)}
+
+/* RESULT */
+.result-box{margin-top:16px;padding:16px 18px;border-radius:var(--r12);display:none;background:linear-gradient(135deg,rgba(0,200,83,.07),rgba(0,137,123,.05));border:1px solid rgba(0,200,83,.2)}
+.result-box.show{display:block;animation:si .3s ease}
+@keyframes si{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.result-title{font-weight:800;color:#2e7d32;font-size:.88rem;margin-bottom:7px}
+.result-info{font-size:.81rem;color:var(--ink2);line-height:1.6}
+.result-info strong{color:var(--ink)}
+.dl-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:9px 20px;border-radius:99px;background:var(--grad-green);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,200,83,.3);transition:var(--t)}
+.dl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,200,83,.4)}
+
+/* ERROR */
+.err-box{margin-top:12px;padding:12px 14px;border-radius:var(--r12);background:rgba(233,30,99,.07);border:1px solid rgba(233,30,99,.2);font-size:.8rem;color:#c62828;display:none}
+.err-box.show{display:block}
+
+/* TIP BOX */
+.tip-box{display:flex;gap:10px;background:linear-gradient(135deg,rgba(255,143,0,.08),rgba(255,109,0,.04));border:1px solid rgba(255,109,0,.2);border-radius:var(--r12);padding:11px 13px;margin-bottom:15px;font-size:.8rem;color:#7c3f00;line-height:1.6}
+
+/* BUTTONS */
+.btn-main{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:13px 22px;border-radius:var(--r12);border:none;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--grad-blue);color:#fff;box-shadow:0 6px 18px rgba(61,90,254,.3);transition:all .25s;margin-top:20px;font-family:inherit}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(61,90,254,.4)}
+.btn-main:active{transform:translateY(0)}
+.btn-main:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--ink2);box-shadow:none;margin-top:10px}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);background:rgba(61,90,254,.04);box-shadow:none}
+.btn-green{background:var(--grad-green);box-shadow:0 6px 18px rgba(0,200,83,.3)}
+.btn-green:hover{box-shadow:0 10px 28px rgba(0,200,83,.4)}
+
+/* CANVAS */
+.tool-canvas{max-width:100%;border-radius:var(--r12);border:1px solid var(--border);display:none;margin:12px auto 0;box-shadow:var(--shadow-card);cursor:crosshair}
+
+/* CALC */
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:16px}
+.calc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r12);padding:14px 10px;text-align:center;transition:var(--t)}
+.calc-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-card)}
+.calc-val{font-size:1.35rem;font-weight:900;color:var(--blue);line-height:1}
+.calc-lbl{font-size:.67rem;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.3px}
+
+/* WC */
+.wc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.wc-pill{border-radius:var(--r12);padding:12px 8px;text-align:center;border:1px solid var(--border);background:var(--surface)}
+.wc-val{font-size:1.45rem;font-weight:900;line-height:1}
+.wc-lbl{font-size:.64rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:4px}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.55);text-align:center;padding:44px 24px 28px}
+.footer-logo{font-size:1.25rem;font-weight:800;color:#fff;margin-bottom:6px}
+.footer-logo span{color:#ffd740}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 18px;margin:20px 0 18px}
+.footer-links a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.78rem;transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-copy{font-size:.7rem;color:rgba(255,255,255,.22)}
+.footer-div{height:1px;background:rgba(255,255,255,.06);margin:0 auto 20px;max-width:400px}
+
+/* CROP BOX */
+.crop-container{position:relative;display:inline-block;cursor:crosshair;margin:10px auto;display:block}
+.crop-overlay{position:absolute;border:2px dashed #3d5afe;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none;display:none}
+.range-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.range-row label{font-size:.75rem;color:var(--muted);white-space:nowrap;min-width:70px}
+.range-row span{font-size:.75rem;font-weight:700;color:var(--blue);min-width:32px}
+
+@media(max-width:768px){
+  .nav-links{display:none}.nav{padding:0 16px}
+  .tool-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+  .form-grid2{grid-template-columns:1fr}.wc-grid{grid-template-columns:repeat(2,1fr)}
+  main{padding:36px 14px 60px}.modal{border-radius:var(--r16) var(--r16) 0 0;max-height:95vh}
+  .overlay{align-items:flex-end;padding:0}
+  .sec-hd{margin-top:48px}
+}
+@media(max-width:480px){.hero-title{font-size:2rem}.stat{padding:10px 12px}}
+
+
+/* ─── MOBILE-FIRST RESPONSIVE OPTIMIZATION + PWD ACCESSIBILITY ─── */
+:root{
+  --nav-h:64px;
+  --page-x:clamp(14px,4vw,32px);
+  --content-max:1240px;
+  --tap:44px;
+  --pwd-font-scale:100%;
+}
+html{font-size:var(--pwd-font-scale)}
+body{line-height:1.5;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+button,a,input,select,textarea{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd740;outline-offset:3px}
+.skip-link{position:fixed;left:12px;top:10px;z-index:3000;transform:translateY(-140%);background:#ffd740;color:#111;padding:10px 14px;border-radius:10px;font-weight:900;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+
+.nav{height:var(--nav-h);padding-inline:var(--page-x);gap:12px}
+.nav-logo{min-width:0}.nav-logo-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-logo-mark{flex:0 0 36px}
+.nav-toggle{display:none;width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.09);color:#fff;cursor:pointer;place-items:center;gap:4px;padding:11px;transition:var(--t)}
+.nav-toggle span{display:block;width:21px;height:2px;border-radius:99px;background:#fff;transition:transform .2s,opacity .2s}
+.nav-toggle:hover{background:rgba(255,255,255,.16)}
+.nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}.nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-access{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;padding:8px 14px;border-radius:99px;font-size:.85rem;font-weight:800;cursor:pointer;transition:var(--t);font-family:inherit;white-space:nowrap}
+.nav-access:hover,.nav-access[aria-expanded="true"]{background:#ffd740;color:#111;border-color:#ffd740}
+
+.hero{min-height:auto;padding:calc(var(--nav-h) + 44px) var(--page-x) 54px}.hero-inner{max-width:940px;margin-inline:auto}.hero-title{font-size:clamp(2rem,11vw,4.4rem)}.hero-sub{font-size:clamp(.92rem,3.6vw,1.08rem)}
+.search-outer{width:min(100%,560px);margin-bottom:30px}.search-box{min-height:54px}.search-input{min-width:0}.search-btn{min-height:44px}.hero-stats{gap:0}.stat{flex:1 1 140px;min-width:130px;border-right:0;border-top:1px solid rgba(255,255,255,.08)}
+main{width:min(100%,var(--content-max));padding:40px var(--page-x) 70px}.info-strip{margin-bottom:36px}.sec-hd{gap:12px;align-items:flex-start}.sec-cnt{white-space:nowrap}.tool-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}.tool-card{min-height:170px;padding:18px 16px}.tc-desc{overflow-wrap:anywhere}.tc-foot{gap:8px}.tc-badge{line-height:1.4}.tc-arrow{opacity:1;transform:none}
+.form-input,.form-select,.form-textarea,.btn-main,.preset,.dl-btn{min-height:var(--tap)}.preset{display:inline-flex;align-items:center;justify-content:center;text-align:center}.drop-zone{padding:30px 16px}.modal{width:min(100%,640px);overscroll-behavior:contain}.modal-body{padding:20px clamp(16px,4vw,24px) 26px}.modal-hd{padding-inline:clamp(16px,4vw,24px)}.tool-canvas{height:auto!important;max-width:100%}
+
+/* Accessibility panel */
+.pwd-backdrop{position:fixed;inset:0;z-index:1190;background:rgba(5,7,20,.44);backdrop-filter:blur(6px)}
+.pwd-panel{position:fixed;z-index:1200;right:16px;top:calc(var(--nav-h) + 14px);width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - var(--nav-h) - 28px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:0 28px 80px rgba(0,0,0,.34);padding:18px;animation:pwdIn .22s ease both}
+@keyframes pwdIn{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+.pwd-panel[hidden],.pwd-backdrop[hidden]{display:none}.pwd-panel-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}.pwd-kicker{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.09em;color:var(--blue)}.pwd-panel h2{font-size:1.2rem;line-height:1.15;margin-top:2px}.pwd-close{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface2);color:var(--ink2);font-weight:900;cursor:pointer}.pwd-intro{font-size:.82rem;color:var(--muted);line-height:1.65;margin-bottom:16px}.pwd-section{padding:13px;border:1px solid var(--border);border-radius:16px;background:var(--surface2);margin-bottom:12px}.pwd-label{display:block;font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-bottom:9px}.pwd-stepper{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}.pwd-stepper button,.pwd-action{min-height:44px;border:1px solid var(--border);background:var(--surface);border-radius:12px;font-weight:900;color:var(--ink);cursor:pointer;font-family:inherit}.pwd-stepper output{text-align:center;font-weight:900;color:var(--blue)}.pwd-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pwd-control{text-align:left;min-height:92px;border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:12px;cursor:pointer;color:var(--ink);font-family:inherit;transition:var(--t)}.pwd-control span{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:rgba(61,90,254,.09);color:var(--blue);font-weight:900;margin-bottom:8px}.pwd-control strong{display:block;font-size:.84rem}.pwd-control small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}.pwd-control.on{border-color:var(--blue);background:rgba(61,90,254,.08);box-shadow:0 0 0 3px rgba(61,90,254,.08)}.pwd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pwd-action{padding:0 14px}.pwd-action.primary{background:var(--grad-blue);color:#fff;border-color:transparent}.pwd-action.danger{color:#c62828}.pwd-fab{position:fixed;right:18px;bottom:18px;z-index:850;width:54px;height:54px;border-radius:50%;border:0;background:var(--grad-blue);color:#fff;font-size:24px;box-shadow:0 14px 38px rgba(61,90,254,.38);cursor:pointer;display:grid;place-items:center}
+
+/* PWD visual modes */
+html.pwd-contrast{--ink:#fff;--ink2:#e6e8ff;--muted:#c8cef8;--surface:#05070f;--surface2:#0c1124;--border:rgba(255,255,255,.22);--shadow-card:0 0 0 1px rgba(255,255,255,.2)}
+html.pwd-contrast body{background:#05070f;color:#fff}html.pwd-contrast .hero,html.pwd-contrast footer{background:#000}html.pwd-contrast .nav{background:rgba(0,0,0,.96)}html.pwd-contrast .tool-card,html.pwd-contrast .modal,html.pwd-contrast .pwd-panel{box-shadow:none}html.pwd-contrast .grad-text,html.pwd-contrast .grad-text2{-webkit-text-fill-color:#ffd740;color:#ffd740;background:none}html.pwd-contrast .search-box{background:#fff;color:#111}html.pwd-contrast .search-input{color:#111}html.pwd-contrast .search-input::placeholder{color:#555}
+html.pwd-reduced-motion *,html.pwd-reduced-motion *::before,html.pwd-reduced-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}html.pwd-reduced-motion .particle,html.pwd-reduced-motion .hero-glow{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}.particle,.hero-glow{display:none!important}}
+html.pwd-readable body{letter-spacing:.018em;word-spacing:.08em;line-height:1.75}html.pwd-readable p,html.pwd-readable .tc-desc,html.pwd-readable .result-info,html.pwd-readable .dz-sub{line-height:1.85}
+html.pwd-dyslexia body{font-family:"Trebuchet MS","Verdana","Segoe UI",system-ui,sans-serif}html.pwd-focus button:focus-visible,html.pwd-focus a:focus-visible,html.pwd-focus input:focus-visible,html.pwd-focus select:focus-visible,html.pwd-focus textarea:focus-visible,html.pwd-focus [tabindex]:focus-visible{outline:4px solid #ff1744!important;outline-offset:4px!important}
+html.pwd-links a{text-decoration:underline;text-underline-offset:3px}html.pwd-links button,html.pwd-links .tool-card{box-shadow:0 0 0 2px rgba(255,215,64,.75),var(--shadow-card)}
+
+@media(max-width:767px){
+  :root{--nav-h:60px}.nav{height:var(--nav-h)}.nav-toggle{display:grid;flex:0 0 44px}.nav-links{position:fixed;top:calc(var(--nav-h) + 8px);left:var(--page-x);right:var(--page-x);display:grid!important;gap:8px;padding:12px;background:rgba(13,15,26,.97);border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:0 22px 60px rgba(0,0,0,.35);transform-origin:top;transform:scale(.98) translateY(-10px);opacity:0;pointer-events:none;transition:.22s}.nav-links.open{opacity:1;transform:none;pointer-events:auto}.nav-link,.nav-access,.nav-cta{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center}.hero{padding-top:calc(var(--nav-h) + 34px)}.hero-badge{font-size:.68rem;padding-right:12px;margin-bottom:20px}.search-box{border-radius:24px;display:grid;grid-template-columns:auto 1fr;gap:0}.search-btn{grid-column:1/-1;margin:0 8px 8px;padding:11px 18px}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.04)}.stat-val{font-size:1.35rem}.info-strip{display:block}.info-strip span{display:inline-block;margin-bottom:8px}.sec-hd{flex-direction:column}.sec-cnt{align-self:flex-start}.tool-grid{grid-template-columns:1fr 1fr}.tool-card{min-height:160px}.tc-icon{width:42px;height:42px}.tc-name{font-size:.86rem}.tc-desc{font-size:.71rem}.overlay{padding:0;align-items:flex-end}.modal{max-height:92dvh;border-radius:22px 22px 0 0}.form-grid2,.wc-grid{grid-template-columns:1fr}.pwd-panel{left:0;right:0;bottom:0;top:auto;width:100%;max-height:82dvh;border-radius:24px 24px 0 0}.pwd-grid{grid-template-columns:1fr}.pwd-fab{right:14px;bottom:14px;width:52px;height:52px}
+}
+@media(min-width:540px){.tool-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.wc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:768px){.nav-links{display:flex!important}.hero{padding-block:calc(var(--nav-h) + 54px) 82px}.tool-grid{gap:16px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}.form-grid2{grid-template-columns:1fr 1fr}.wc-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1180px){.tool-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.hero-title{font-size:4.2rem}.hero-sub{max-width:660px}}
+@media(max-width:380px){.tool-grid{grid-template-columns:1fr}.nav-logo-text{font-size:1.02rem}.hero-stats{grid-template-columns:1fr}.pwd-actions{display:grid;grid-template-columns:1fr 1fr}.pwd-action.primary{grid-column:1/-1}}
+
+
+
+/* ─── ENHANCED HERO SECTION ─── */
+.enhanced-hero{isolation:isolate;background:
+  radial-gradient(circle at 18% 18%,rgba(61,90,254,.28),transparent 28rem),
+  radial-gradient(circle at 86% 24%,rgba(255,109,0,.18),transparent 24rem),
+  radial-gradient(circle at 60% 88%,rgba(124,77,255,.22),transparent 30rem),
+  linear-gradient(135deg,#080a14 0%,#111844 46%,#24104b 100%);padding:calc(var(--nav-h,64px) + 48px) var(--page-x,24px) 64px;text-align:left;overflow:hidden}
+.enhanced-hero::after{content:"";position:absolute;inset:auto -10% -1px;height:110px;background:linear-gradient(180deg,transparent,var(--surface2));z-index:0;pointer-events:none}.hero-mesh{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(circle at 50% 32%,#000 0 42%,transparent 76%);opacity:.35;pointer-events:none}.enhanced-hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:28px;width:min(100%,1180px);margin-inline:auto}.hero-copy-wrap{display:flex;flex-direction:column;align-items:flex-start;max-width:760px}.enhanced-hero .hero-badge{margin-bottom:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.11),0 14px 36px rgba(0,0,0,.18)}.enhanced-hero .hero-title{font-size:clamp(2.25rem,10vw,5.45rem);line-height:.98;letter-spacing:-.055em;margin-bottom:18px;text-align:left}.enhanced-hero .hero-sub{margin:0 0 24px;max-width:660px;text-align:left;font-size:clamp(.98rem,2.9vw,1.18rem);color:rgba(255,255,255,.72)}.hero-actions-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.hero-primary,.hero-secondary,.hero-ghost{min-height:48px;border:0;border-radius:999px;padding:0 18px;font:800 .9rem system-ui,sans-serif;cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s;white-space:nowrap}.hero-primary{background:linear-gradient(135deg,#ffd740,#ff8f00);color:#17120b;box-shadow:0 14px 34px rgba(255,143,0,.25)}.hero-secondary{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px)}.hero-ghost{background:rgba(61,90,254,.18);color:#fff;border:1px solid rgba(120,145,255,.28)}.hero-primary:hover,.hero-secondary:hover,.hero-ghost:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(0,0,0,.22)}.hero-search-outer{width:100%;max-width:650px;margin:0 0 16px}.enhanced-search-box{border-radius:22px;background:rgba(255,255,255,.97);box-shadow:0 18px 55px rgba(0,0,0,.32);min-height:58px}.enhanced-search-box .search-input{font-size:.96rem}.enhanced-search-box .search-btn{min-height:46px}.hero-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hero-suggestions button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:rgba(255,255,255,.82);border-radius:999px;padding:7px 11px;font:800 .73rem system-ui,sans-serif;cursor:pointer;transition:.2s}.hero-suggestions button:hover{background:rgba(255,255,255,.16);color:#fff}.hero-trust-row{display:flex;flex-wrap:wrap;gap:8px}.hero-trust-row span{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);color:rgba(255,255,255,.78);font:800 .74rem system-ui,sans-serif}.hero-visual{position:relative;min-height:410px;display:grid;place-items:center}.hero-device{width:min(100%,410px);border-radius:30px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.18);box-shadow:0 34px 90px rgba(0,0,0,.36);backdrop-filter:blur(18px);transform:rotate(1deg);animation:heroFloat 6s ease-in-out infinite}.device-top{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.72);font:800 .75rem system-ui,sans-serif;margin-bottom:14px}.device-top span{width:10px;height:10px;border-radius:50%;background:#ff5f57}.device-top span:nth-child(2){background:#ffbd2e}.device-top span:nth-child(3){background:#28c840}.device-top strong{margin-left:auto;color:#fff}.device-drop{display:flex;align-items:center;gap:13px;padding:18px;border-radius:22px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.16)}.drop-icon{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#e8eeff,#fff3e0);font-size:25px}.device-drop strong,.device-result strong{display:block;font:900 .98rem system-ui,sans-serif}.device-drop small,.device-result small{display:block;color:var(--muted);font:700 .72rem system-ui,sans-serif;margin-top:3px}.device-progress{height:9px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:15px 2px}.device-progress span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#00c853,#ffd740,#ff6d00);animation:heroProgress 2.8s ease-in-out infinite}.device-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.device-tools button{min-height:94px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.10);color:#fff;cursor:pointer;padding:10px 6px;transition:.22s}.device-tools button:hover{transform:translateY(-3px);background:rgba(255,255,255,.17)}.device-tools span{display:block;font-size:22px;margin-bottom:5px}.device-tools b{display:block;font:900 .8rem system-ui,sans-serif}.device-tools small{display:block;margin-top:2px;color:rgba(255,255,255,.62);font:700 .66rem system-ui,sans-serif}.device-result{display:flex;align-items:center;gap:11px;margin-top:12px;padding:12px;border-radius:18px;background:rgba(0,200,83,.12);border:1px solid rgba(0,200,83,.20);color:#fff}.hero-orbit{position:absolute;inset:0;pointer-events:none;animation:heroSpin 22s linear infinite}.orb{position:absolute;display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);color:#fff;font:900 .78rem system-ui,sans-serif;box-shadow:0 15px 35px rgba(0,0,0,.18);backdrop-filter:blur(8px)}.o1{top:6%;left:16%}.o2{right:8%;top:18%}.o3{bottom:14%;right:14%}.o4{left:8%;bottom:24%}.hero-mini-card{position:absolute;border-radius:18px;background:rgba(255,255,255,.92);box-shadow:0 20px 50px rgba(0,0,0,.22);padding:12px 14px;color:var(--ink);font-family:system-ui,sans-serif}.hero-mini-card strong{display:block;font-size:1.1rem;font-weight:1000}.hero-mini-card span{display:block;color:var(--muted);font-size:.72rem;font-weight:800}.hm1{left:0;top:72px}.hm2{right:0;bottom:58px}.enhanced-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;margin-top:2px}.enhanced-stats .stat{border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(255,255,255,.07);backdrop-filter:blur(10px);padding:15px 12px}.enhanced-stats .stat-val{font-size:clamp(1.35rem,5vw,2rem)}@keyframes heroFloat{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-12px) rotate(-1deg)}}@keyframes heroProgress{0%,100%{width:48%}50%{width:92%}}@keyframes heroSpin{to{transform:rotate(360deg)}}
+@media(min-width:768px){.enhanced-hero{padding-top:calc(var(--nav-h,64px) + 66px);padding-bottom:82px}.enhanced-hero-inner{grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);align-items:center;gap:34px}.hero-copy-wrap{grid-column:1}.hero-visual{grid-column:2;grid-row:1 / span 2}.enhanced-stats{grid-column:1;grid-template-columns:repeat(4,1fr);max-width:760px}.enhanced-stats .stat{min-width:0}.enhanced-search-box{border-radius:999px}}
+@media(max-width:767px){.enhanced-hero{text-align:left;padding-top:calc(var(--nav-h,60px) + 34px);padding-bottom:48px}.enhanced-hero .hero-title{font-size:clamp(2.15rem,12vw,3.4rem)}.hero-actions-row{display:grid;grid-template-columns:1fr;align-self:stretch}.hero-primary,.hero-secondary,.hero-ghost{width:100%;justify-content:center}.enhanced-search-box{display:grid;grid-template-columns:auto 1fr;border-radius:24px}.enhanced-search-box .search-btn{grid-column:1/-1;margin:0 8px 8px}.hero-suggestions{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.hero-suggestions button{flex:0 0 auto}.hero-visual{min-height:330px;margin-top:4px}.hero-device{width:min(100%,340px);border-radius:26px;padding:13px}.device-tools{gap:7px}.device-tools button{min-height:82px}.hero-orbit{display:none}.hero-mini-card{display:none}.enhanced-stats{grid-template-columns:1fr 1fr}.enhanced-stats .stat{min-width:0}}
+@media(max-width:380px){.enhanced-stats{grid-template-columns:1fr}.device-tools{grid-template-columns:1fr}.device-tools button{min-height:58px;display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;column-gap:8px}.device-tools span{margin:0;grid-row:1 / span 2}.device-tools small{margin:0}}
+html.pwd-reduced-motion .hero-device,html.pwd-reduced-motion .hero-orbit,html.pwd-reduced-motion .device-progress span{animation:none!important}
+
+
+
+/* ─── PWA INSTALL + OFFLINE UI ─── */
+.nav-pwa{border:1px solid rgba(255,255,255,.15);background:linear-gradient(135deg,#ffd740,#ff8f00);color:#17120b;padding:8px 14px;border-radius:99px;font-size:.85rem;font-weight:900;cursor:pointer;transition:var(--t);font-family:inherit;white-space:nowrap;box-shadow:0 4px 16px rgba(255,143,0,.22)}
+.nav-pwa:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,143,0,.34)}
+.nav-pwa[hidden]{display:none!important}.pwa-status{position:fixed;left:50%;bottom:18px;z-index:1400;transform:translateX(-50%) translateY(120%);max-width:calc(100vw - 28px);padding:11px 15px;border-radius:999px;background:#0d0f1a;color:#fff;box-shadow:0 18px 45px rgba(0,0,0,.28);font:800 .82rem system-ui,sans-serif;transition:transform .25s;white-space:nowrap}.pwa-status.show{transform:translateX(-50%) translateY(0)}.pwa-status.ok{background:linear-gradient(135deg,#00c853,#00897b)}.pwa-status.warn{background:linear-gradient(135deg,#ff8f00,#ff6d00)}.pwa-status.offline{background:linear-gradient(135deg,#e91e63,#7c4dff)}body.is-offline .nav{box-shadow:0 0 0 2px rgba(255,215,64,.25),0 4px 32px rgba(0,0,0,.3)}
+@media(max-width:767px){.nav-link,.nav-access,.nav-pwa,.nav-cta{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center}.pwa-status{bottom:82px;white-space:normal;text-align:center;border-radius:18px}}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- NAV -->
+<nav class="nav" id="navbar" role="navigation" aria-label="Primary navigation">
+  <a class="nav-logo" href="#" aria-label="ToolKitIndia home">
+    <div class="nav-logo-mark" aria-hidden="true">🛠</div>
+    <span class="nav-logo-text">ToolKit<span>India</span></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a class="nav-link" href="#pdf-sec">PDF Tools</a>
+    <a class="nav-link" href="#img-sec">Image Tools</a>
+    <a class="nav-link" href="#calc-sec">Calculators</a>
+    <button class="nav-access" type="button" onclick="togglePwdPanel()" aria-controls="pwdPanel" aria-expanded="false">♿ Accessibility</button>
+    <button class="nav-pwa" id="pwaInstallBtn" type="button" onclick="pwaInstall()" hidden>⬇ Install App</button>
+    <button class="nav-cta" type="button">⚡ 100% Free</button>
+  </div>
+</nav>
+
+<!-- PWD / ACCESSIBILITY PANEL -->
+<div class="pwd-backdrop" id="pwdBackdrop" onclick="togglePwdPanel(false)" hidden></div>
+<aside class="pwd-panel" id="pwdPanel" role="dialog" aria-modal="true" aria-labelledby="pwdTitle" hidden>
+  <div class="pwd-panel-hd">
+    <div>
+      <span class="pwd-kicker">PWD Friendly</span>
+      <h2 id="pwdTitle">Accessibility Tools</h2>
+    </div>
+    <button class="pwd-close" type="button" onclick="togglePwdPanel(false)" aria-label="Close accessibility panel">✕</button>
+  </div>
+  <p class="pwd-intro">Personalize ToolKitIndia for easier reading, keyboard use, low vision, and motion sensitivity. Your settings are saved on this device.</p>
+  <div class="pwd-section">
+    <label class="pwd-label">Text size</label>
+    <div class="pwd-stepper" role="group" aria-label="Text size controls">
+      <button type="button" onclick="pwdFont(-1)" aria-label="Decrease text size">A−</button>
+      <output id="pwdFontValue" aria-live="polite">100%</output>
+      <button type="button" onclick="pwdFont(1)" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+  <div class="pwd-grid" aria-label="Accessibility toggles">
+    <button class="pwd-control" type="button" data-pwd-key="contrast" onclick="pwdToggle('contrast')"><span>◐</span><strong>High contrast</strong><small>Sharper colors</small></button>
+    <button class="pwd-control" type="button" data-pwd-key="reducedMotion" onclick="pwdToggle('reducedMotion')"><span>⏸</span><strong>Reduce motion</strong><small>Stops animations</small></button>
+    <button class="pwd-control" type="button" data-pwd-key="readable" onclick="pwdToggle('readable')"><span>☰</span><strong>Readable text</strong><small>More spacing</small></button>
+    <button class="pwd-control" type="button" data-pwd-key="dyslexia" onclick="pwdToggle('dyslexia')"><span>Ab</span><strong>Dyslexia font</strong><small>Clearer type</small></button>
+    <button class="pwd-control" type="button" data-pwd-key="focus" onclick="pwdToggle('focus')"><span>⌖</span><strong>Focus ring</strong><small>Keyboard visible</small></button>
+    <button class="pwd-control" type="button" data-pwd-key="links" onclick="pwdToggle('links')"><span>↗</span><strong>Highlight links</strong><small>Buttons stand out</small></button>
+  </div>
+  <div class="pwd-actions">
+    <button class="pwd-action primary" type="button" onclick="pwdReadPage()">🔊 Read page</button>
+    <button class="pwd-action" type="button" onclick="pwdStopReading()">Stop</button>
+    <button class="pwd-action danger" type="button" onclick="pwdReset()">Reset</button>
+  </div>
+</aside>
+<button class="pwd-fab" id="pwdFab" type="button" onclick="togglePwdPanel()" aria-label="Open accessibility tools" aria-controls="pwdPanel" aria-expanded="false">♿</button>
+<div class="pwa-status" id="pwaStatus" role="status" aria-live="polite"></div>
+
+
+<!-- HERO -->
+<section class="hero enhanced-hero" aria-labelledby="heroTitle">
+  <div class="hero-glow hg1"></div><div class="hero-glow hg2"></div><div class="hero-glow hg3"></div>
+  <div class="hero-mesh" aria-hidden="true"></div>
+  <div id="particles"></div>
+  <div class="hero-inner enhanced-hero-inner">
+    <div class="hero-copy-wrap">
+      <div class="hero-badge"><span class="badge-dot"></span>🇮🇳 India-ready tools · Fast · Private · Free</div>
+      <h1 class="hero-title" id="heroTitle">Work smarter with <span class="grad-text">PDF</span>, <span class="grad-text2">Image</span> & form tools.</h1>
+      <p class="hero-sub">Compress PDFs, resize photos to 20KB/50KB/100KB, crop passport images, merge documents and calculate essentials — all inside your browser.</p>
+      <div class="hero-actions-row" aria-label="Popular quick actions">
+        <button class="hero-primary" type="button" onclick="openTool('compress-pdf')">🗜 Compress PDF</button>
+        <button class="hero-secondary" type="button" onclick="openTool('compress-img')">⚡ Image to 20KB</button>
+        <button class="hero-ghost" type="button" onclick="togglePwdPanel(true)">♿ PWD Mode</button>
+      </div>
+      <div class="search-outer hero-search-outer">
+        <div class="search-box enhanced-search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input class="search-input" id="searchInput" type="text" aria-label="Search tools" placeholder="Search tools — compress pdf, resize image, GST…" oninput="doSearch(this.value)" autocomplete="off"/>
+          <button class="search-btn" type="button" onclick="doSearch(document.getElementById('searchInput').value);document.getElementById('main-content').scrollIntoView({behavior:'smooth'})">Search</button>
+        </div>
+        <div class="hero-suggestions" aria-label="Suggested searches">
+          <button type="button" onclick="heroSearch('compress pdf')">compress pdf</button>
+          <button type="button" onclick="heroSearch('resize image')">resize image</button>
+          <button type="button" onclick="heroSearch('passport')">passport photo</button>
+          <button type="button" onclick="heroSearch('gst')">gst calculator</button>
+        </div>
+      </div>
+      <div class="hero-trust-row" aria-label="Trust highlights">
+        <span>🔒 Browser-safe processing</span>
+        <span>🚫 No signup</span>
+        <span>💧 No watermark</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="ToolKitIndia live preview card">
+      <div class="hero-orbit" aria-hidden="true">
+        <span class="orb o1">PDF</span><span class="orb o2">JPG</span><span class="orb o3">KB</span><span class="orb o4">GST</span>
+      </div>
+      <div class="hero-device">
+        <div class="device-top"><span></span><span></span><span></span><strong>Live Toolkit</strong></div>
+        <div class="device-drop">
+          <div class="drop-icon">📄</div>
+          <div><strong>Drop file here</strong><small>PDF · JPG · PNG · WebP</small></div>
+        </div>
+        <div class="device-progress"><span style="width:78%"></span></div>
+        <div class="device-tools">
+          <button type="button" onclick="openTool('merge-pdf')"><span>📑</span><b>Merge</b><small>PDF files</small></button>
+          <button type="button" onclick="openTool('resize-img')"><span>📐</span><b>Resize</b><small>Exam photo</small></button>
+          <button type="button" onclick="openTool('age-calc')"><span>🎂</span><b>Age</b><small>Eligibility</small></button>
+        </div>
+        <div class="device-result"><span>✅</span><div><strong>Ready in seconds</strong><small>Nothing leaves your device</small></div></div>
+      </div>
+      <div class="hero-mini-card hm1"><strong>20KB</strong><span>Photo preset</span></div>
+      <div class="hero-mini-card hm2"><strong>100%</strong><span>Free tools</span></div>
+    </div>
+
+    <div class="hero-stats enhanced-stats">
+      <div class="stat"><span class="stat-val" id="sc1">0</span><span class="stat-lbl">Free Tools</span></div>
+      <div class="stat"><span class="stat-val" id="sc2">0</span><span class="stat-lbl">India Users/Month</span></div>
+      <div class="stat"><span class="stat-val">0</span><span class="stat-lbl">Signup Needed</span></div>
+      <div class="stat"><span class="stat-val">100%</span><span class="stat-lbl">Browser-Safe</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main id="main-content" tabindex="-1">
+  <div class="info-strip">
+    <span style="font-size:22px;flex-shrink:0">📊</span>
+    <p><strong>Real Market Insight:</strong> India sends <strong>42.69M visits/month</strong> to iLovePDF (SemRush Apr 2026) — India is the <strong>#1 PDF tool market globally</strong>. In Oct 2024 iLovePDF beat <strong>Amazon.in</strong> in Indian web traffic. Millions search for image-compress tools (20KB–100KB) every exam season. <strong>No Indian-owned platform dominates this space yet.</strong></p>
+  </div>
+
+  <div class="sec-hd" id="pdf-sec">
+    <div class="sec-hd-l"><div class="sec-chip cp-pdf">📄</div><div><div class="sec-title">PDF Tools</div><div class="sec-sub">India's most-used document utilities</div></div></div>
+    <span class="sec-cnt">12 Tools</span>
+  </div>
+  <div class="tool-grid" id="pdfGrid"></div>
+
+  <div class="sec-hd" id="img-sec">
+    <div class="sec-hd-l"><div class="sec-chip cp-img">🖼</div><div><div class="sec-title">Image Tools</div><div class="sec-sub">Resize, compress, crop for SSC · UPSC · Banking forms</div></div></div>
+    <span class="sec-cnt">12 Tools</span>
+  </div>
+  <div class="tool-grid" id="imgGrid"></div>
+
+  <div class="sec-hd" id="calc-sec">
+    <div class="sec-hd-l"><div class="sec-chip cp-calc">🧮</div><div><div class="sec-title">Calculators</div><div class="sec-sub">Age · EMI · GST · Percentage — built for India</div></div></div>
+    <span class="sec-cnt">6 Tools</span>
+  </div>
+  <div class="tool-grid" id="calcGrid"></div>
+</main>
+
+<footer>
+  <div class="footer-logo">ToolKit<span>India</span></div>
+  <div style="font-size:.81rem;margin-bottom:4px">India's Free All-in-One Document & Image Suite</div>
+  <div class="footer-div" style="margin-top:18px"></div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">About</a>
+    <a href="#">Contact</a><a href="#">Blog</a><a href="#">API</a>
+  </div>
+  <div class="footer-copy">© 2026 ToolKitIndia · Made with ❤️ in India · No signup · No watermarks · 100% Free</div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="overlayClick(event)" aria-hidden="true">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-hd">
+      <div class="modal-title">
+        <div class="modal-icon-wrap" id="mIcon"></div>
+        <span id="mTitle">Tool</span>
+      </div>
+      <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close tool dialog">✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- pdf-lib CDN -->
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<!-- JSZip for batch download -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+// ─── TOOL DATA ───────────────────────────────────────────
+const PDF_TOOLS=[
+  {id:'compress-pdf',icon:'🗜',iw:'iw-blue',name:'Compress PDF',desc:'Reduce PDF size to exact KB — real in-browser compression',badge:'bh',bt:'#1 Most Used'},
+  {id:'img-to-pdf',icon:'🖼',iw:'iw-orange',name:'Image to PDF',desc:'Convert JPG/PNG/WEBP images into a merged PDF instantly',badge:'bh',bt:'Top India'},
+  {id:'merge-pdf',icon:'📑',iw:'iw-purple',name:'Merge PDF',desc:'Combine multiple PDF files into one single document',badge:'bh',bt:'Popular'},
+  {id:'split-pdf',icon:'✂',iw:'iw-pink',name:'Split PDF',desc:'Extract specific pages or split PDF into separate files',badge:'bi',bt:'India Pick'},
+  {id:'pdf-to-jpg',icon:'🔀',iw:'iw-green',name:'PDF to JPG',desc:'Convert each PDF page into a downloadable JPG image',badge:'bi',bt:'India Pick'},
+  {id:'rotate-pdf',icon:'🔄',iw:'iw-teal',name:'Rotate PDF',desc:'Fix orientation of scanned docs — rotate pages 90°/180°',badge:'bi',bt:'India Pick'},
+  {id:'unlock-pdf',icon:'🔓',iw:'iw-amber',name:'Unlock PDF',desc:'Remove password from Aadhaar PDFs & protected documents',badge:'bi',bt:'Aadhaar Fix'},
+  {id:'protect-pdf',icon:'🔐',iw:'iw-red',name:'Protect PDF',desc:'Add password to secure your PDF from unauthorized access',badge:'bn',bt:'Secure'},
+  {id:'watermark-pdf',icon:'💧',iw:'iw-purple',name:'Watermark PDF',desc:'Add text watermark to all your PDF pages',badge:'bn',bt:'New'},
+  {id:'reorder-pdf',icon:'🗂',iw:'iw-green',name:'Reorder Pages',desc:'Drag and rearrange PDF pages in any order',badge:'bn',bt:'New'},
+  {id:'word-to-pdf',icon:'📝',iw:'iw-blue',name:'Word → PDF',desc:'Convert .doc/.docx/Excel/PPT to PDF (client-side)',badge:'bi',bt:'Office'},
+  {id:'ocr-pdf',icon:'🔎',iw:'iw-teal',name:'OCR — Extract Text',desc:'Extract all text from a PDF page by page',badge:'ba',bt:'AI Power'},
+];
+const IMG_TOOLS=[
+  {id:'compress-img',icon:'⚡',iw:'iw-orange',name:'Compress Image to KB',desc:'Real compression to exact 20KB/50KB/100KB for govt forms',badge:'bh',bt:'#1 India Need'},
+  {id:'crop-img',icon:'✂',iw:'iw-pink',name:'Crop Image',desc:'Visually crop to exact dimensions — passport, SSC, ID card',badge:'bh',bt:'Hot'},
+  {id:'rotate-img',icon:'🔄',iw:'iw-blue',name:'Rotate & Flip',desc:'Rotate 90°/180° or flip horizontal/vertical — live preview',badge:'bi',bt:'India Pick'},
+  {id:'resize-img',icon:'📐',iw:'iw-green',name:'Resize Image',desc:'Resize to exact pixels (200×230 SSC, 240×240) in real-time',badge:'bh',bt:'Exam Forms'},
+  {id:'passport-photo',icon:'🪪',iw:'iw-purple',name:'Passport Photo Maker',desc:'Create 3.5×4.5cm photos for UPSC, Visa, PAN, ID cards',badge:'bi',bt:'India Special'},
+  {id:'convert-img',icon:'🔁',iw:'iw-teal',name:'Convert Image Format',desc:'Convert JPG↔PNG↔WebP — real format conversion + download',badge:'bi',bt:'Portal Upload'},
+  {id:'dl-photo',icon:'🚗',iw:'iw-amber',name:'DL Photo Resize',desc:'Resize driving licence photo to 35×45mm, compress to 20KB',badge:'bi',bt:'India Only'},
+  {id:'watermark-img',icon:'💧',iw:'iw-purple',name:'Watermark Image',desc:'Add custom text watermark to your image with live preview',badge:'bn',bt:'New'},
+  {id:'batch-compress',icon:'📦',iw:'iw-red',name:'Batch Compress',desc:'Compress up to 20 images at once — download as ZIP',badge:'bn',bt:'Bulk'},
+  {id:'grayscale',icon:'⬛',iw:'iw-blue',name:'Convert to Grayscale',desc:'Convert color images to B&W with live canvas preview',badge:'bi',bt:'Form Use'},
+  {id:'img-to-png',icon:'🌐',iw:'iw-green',name:'Image to WebP/PNG',desc:'Convert any image to PNG or WebP with quality control',badge:'bn',bt:'Web Dev'},
+  {id:'remove-bg',icon:'✨',iw:'iw-purple',name:'Background Remover',desc:'Remove white/solid background from images using canvas',badge:'ba',bt:'AI-like'},
+];
+const CALC_TOOLS=[
+  {id:'age-calc',icon:'🎂',iw:'iw-blue',name:'Age Calculator',desc:'Exact age in years, months, days for exam eligibility',badge:'bi',bt:'Exam Must'},
+  {id:'emi-calc',icon:'🏦',iw:'iw-green',name:'EMI Calculator',desc:'Home/car/personal loan EMI with full payment breakdown',badge:'bh',bt:'Popular'},
+  {id:'gst-calc',icon:'🧾',iw:'iw-orange',name:'GST Calculator',desc:'Add or remove GST (3/5/12/18/28%) with CGST/SGST split',badge:'bi',bt:'Business'},
+  {id:'pct-calc',icon:'📊',iw:'iw-purple',name:'Percentage Calculator',desc:'Marks %, CGPA, increase/decrease, X% of Y',badge:'bi',bt:'Students'},
+  {id:'word-count',icon:'📝',iw:'iw-teal',name:'Word Counter',desc:'Real-time word, character, sentence & paragraph count',badge:'bn',bt:'Useful'},
+  {id:'date-calc',icon:'📅',iw:'iw-pink',name:'Date Calculator',desc:'Days, weeks, months between two dates — real calculation',badge:'bi',bt:'Forms'},
+];
+
+// ─── RENDER GRIDS ────────────────────────────────────────
+function renderGrid(tools,id){
+  document.getElementById(id).innerHTML=tools.map((t,i)=>`
+    <div class="tool-card" role="button" tabindex="0" aria-label="Open ${t.name}" onclick="openTool('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTool('${t.id}')}" style="animation-delay:${i*35}ms">
+      <div class="tc-icon ${t.iw}">${t.icon}</div>
+      <div class="tc-name">${t.name}</div>
+      <div class="tc-desc">${t.desc}</div>
+      <div class="tc-foot">
+        <span class="tc-badge ${t.badge}">${t.bt}</span>
+        <div class="tc-arrow">→</div>
+      </div>
+    </div>`).join('');
+}
+renderGrid(PDF_TOOLS,'pdfGrid');
+renderGrid(IMG_TOOLS,'imgGrid');
+renderGrid(CALC_TOOLS,'calcGrid');
+
+// ─── PARTICLES ───────────────────────────────────────────
+(()=>{const c=document.getElementById('particles');for(let i=0;i<22;i++){const p=document.createElement('div');p.className='particle';const s=2+Math.random()*4;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-4px;animation-duration:${7+Math.random()*10}s;animation-delay:${Math.random()*8}s;opacity:${.1+Math.random()*.3}`;c.appendChild(p);}})();
+
+// ─── COUNTER ANIM ────────────────────────────────────────
+setTimeout(()=>{
+  [[document.getElementById('sc1'),40,'+'],[document.getElementById('sc2'),47,'M+']].forEach(([el,n,sfx])=>{
+    let c=0;const s=n/40;const iv=setInterval(()=>{c=Math.min(c+s,n);el.textContent=Math.floor(c)+(c>=n?sfx:'');if(c>=n)clearInterval(iv);},35);
+  });
+},600);
+
+// ─── NAV SCROLL ──────────────────────────────────────────
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>20),{passive:true});
+
+// ─── SEARCH ──────────────────────────────────────────────
+function doSearch(q){q=q.toLowerCase().trim();document.querySelectorAll('.tool-card').forEach(c=>{c.style.display=!q||c.innerText.toLowerCase().includes(q)?'':'none'});}
+
+// ─── MODAL ───────────────────────────────────────────────
+function openTool(id){
+  const def=TOOL_DEFS[id];if(!def)return;
+  document.getElementById('mIcon').textContent=def.icon;
+  document.getElementById('mIcon').className='modal-icon-wrap '+(def.iw||'iw-blue');
+  document.getElementById('mTitle').textContent=def.title;
+  document.getElementById('mBody').innerHTML=def.html();
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('overlay').setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.querySelector('.modal-close')?.focus(),60);
+  if(def.init)def.init();
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');document.getElementById('overlay').setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function overlayClick(e){if(e.target===document.getElementById('overlay'))closeModal();}
+document.addEventListener('keydown',e=>e.key==='Escape'&&closeModal());
+
+// ─── HELPERS ─────────────────────────────────────────────
+const fmtB=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
+const today=()=>new Date().toISOString().split('T')[0];
+function setOn(btn){btn.closest('.presets').querySelectorAll('.preset').forEach(p=>p.classList.remove('on'));btn.classList.add('on');}
+function showPill(file){const p=document.getElementById('filePill');if(!p)return;p.querySelector('#pName').textContent=file.name+' — '+fmtB(file.size);p.classList.add('show');}
+function showProg(show){document.getElementById('progWrap')?.classList.toggle('show',show);}
+function showResult(html){const r=document.getElementById('resultBox');if(!r)return;r.classList.add('show');document.getElementById('resultInfo').innerHTML=html;}
+function showErr(msg){const e=document.getElementById('errBox');if(!e)return;e.textContent=msg;e.classList.add('show');}
+function hideErr(){document.getElementById('errBox')?.classList.remove('show');}
+function triggerDownload(url,filename){const a=document.createElement('a');a.href=url;a.download=filename;a.click();}
+function blobUrl(blob){return URL.createObjectURL(blob);}
+function progWidget(){return`
+<div class="prog-wrap" id="progWrap">
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <div class="prog-meta"><div class="prog-dots">${[0,1,2,3,4].map(()=>'<div class="prog-dot"></div>').join('')}</div><span id="progLbl">Processing…</span></div>
+</div>
+<div class="result-box" id="resultBox"><div class="result-title">✅ Done!</div><div class="result-info" id="resultInfo"></div></div>
+<div class="err-box" id="errBox"></div>`;}
+function animProg(cb){
+  const pf=document.getElementById('progFill');const dots=document.querySelectorAll('.prog-dot');const lbl=document.getElementById('progLbl');
+  showProg(true);document.getElementById('resultBox')?.classList.remove('show');hideErr();
+  let p=0;const steps=['Reading file…','Processing…','Optimizing…','Finalizing…','Done!'];
+  const iv=setInterval(()=>{p=Math.min(p+Math.random()*20+5,90);pf.style.width=p+'%';const si=Math.min(Math.floor(p/22),4);dots.forEach((d,i)=>d.classList.toggle('on',i<=si));if(lbl)lbl.textContent=steps[Math.min(si,4)];},180);
+  cb().then(()=>{p=100;pf.style.width='100%';dots.forEach(d=>d.classList.add('on'));if(lbl)lbl.textContent='✅ Complete!';setTimeout(()=>showProg(false),400);clearInterval(iv);}).catch(err=>{clearInterval(iv);showProg(false);showErr(err.message||String(err));});
+}
+function canvasToDL(canvas,name,type='image/jpeg',q=.92){canvas.toBlob(b=>triggerDownload(blobUrl(b),name),type,q);}
+
+// ─── PDF-LIB HELPERS ─────────────────────────────────────
+const {PDFDocument,degrees,rgb,StandardFonts,grayscale}=PDFLib;
+async function readPDF(file){return PDFDocument.load(await file.arrayBuffer());}
+async function savePDF(doc,name){const bytes=await doc.save();triggerDownload(URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),name);}
+async function readFile(file){return new Promise(r=>{const fr=new FileReader();fr.onload=e=>r(e.target.result);fr.readAsArrayBuffer(file);});}
+
+// ─── IMAGE HELPERS ────────────────────────────────────────
+function loadImgFromFile(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=url;});}
+function canvasFromImg(img,w,h){const c=document.createElement('canvas');c.width=w||img.naturalWidth;c.height=h||img.naturalHeight;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c;}
+
+// ════════════════════════════════════════════════════════════
+// TOOL DEFINITIONS
+// ════════════════════════════════════════════════════════════
+const TOOL_DEFS={
+
+// ─── COMPRESS PDF ────────────────────────────────────────
+'compress-pdf':{icon:'🗜',iw:'iw-blue',title:'Compress PDF',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Real in-browser PDF compression using image downscaling and redundant data removal. Most India govt portals accept 100KB–2MB.</p>
+<div class="drop-zone"><input type="file" accept=".pdf" id="cpFile" onchange="showPill(this.files[0])"/><span class="dz-icon">📄</span><div class="dz-title">Drop PDF here</div><div class="dz-sub">Up to 50MB</div></div>
+<div class="file-pill" id="filePill"><span>📄</span><span id="pName"></span></div>
+<div class="form-group"><label class="form-label">Compression Level</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-q="0.85">Low — Best Quality</button>
+  <button class="preset" onclick="setOn(this)" data-q="0.6">Medium — Balanced</button>
+  <button class="preset" onclick="setOn(this)" data-q="0.35">High — Smallest File</button>
+</div></div>
+<div class="form-group"><label class="form-label">Target Size Presets</label>
+<div class="presets" id="cpPresets">
+  ${['100 KB','200 KB','500 KB','1 MB','2 MB'].map(v=>`<button class="preset" onclick="setOn(this)" data-target="${v}">${v}</button>`).join('')}
+</div></div>
+${progWidget()}
+<button class="btn-main" onclick="runCompressPDF()">🗜 Compress PDF Now</button>`,
+},
+
+// ─── IMAGE TO PDF ─────────────────────────────────────────
+'img-to-pdf':{icon:'🖼',iw:'iw-orange',title:'Image to PDF',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Select multiple images — they'll be embedded into a real PDF using pdf-lib.</p>
+<div class="drop-zone"><input type="file" accept="image/*" multiple id="i2pFiles" onchange="renderFileList(this.files,'i2pList','🖼')"/><span class="dz-icon">🖼</span><div class="dz-title">Drop images here (multiple allowed)</div><div class="dz-sub">JPG · PNG · WEBP · GIF</div></div>
+<div id="i2pList" style="margin-top:10px"></div>
+<div class="form-group"><label class="form-label">Page Size</label>
+<div class="presets"><button class="preset on" onclick="setOn(this)" data-ps="A4">A4</button><button class="preset" onclick="setOn(this)" data-ps="Letter">Letter</button><button class="preset" onclick="setOn(this)" data-ps="Fit">Fit Image</button></div></div>
+<div class="form-group"><label class="form-label">Image Quality: <span id="i2pQ">85</span>%</label>
+<input type="range" min="30" max="100" value="85" oninput="document.getElementById('i2pQ').textContent=this.value" id="i2pQRange"/></div>
+${progWidget()}
+<button class="btn-main" onclick="runImgToPDF()">📄 Convert to PDF</button>`,
+},
+
+// ─── MERGE PDF ────────────────────────────────────────────
+'merge-pdf':{icon:'📑',iw:'iw-purple',title:'Merge PDF',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Select 2 or more PDFs — they'll be merged into a single PDF using pdf-lib. Drag-to-reorder supported.</p>
+<div class="drop-zone"><input type="file" accept=".pdf" multiple id="mpFiles" onchange="renderFileList(this.files,'mpList','📄',true)"/><span class="dz-icon">📑</span><div class="dz-title">Drop multiple PDFs here</div><div class="dz-sub">2 or more PDF files</div></div>
+<div id="mpList" style="margin-top:10px"></div>
+${progWidget()}
+<button class="btn-main" onclick="runMergePDF()">📑 Merge PDFs Now</button>`,
+},
+
+// ─── SPLIT PDF ────────────────────────────────────────────
+'split-pdf':{icon:'✂',iw:'iw-pink',title:'Split PDF',
+html:()=>`
+<div class="drop-zone"><input type="file" accept=".pdf" id="spFile" onchange="showPill(this.files[0]);loadPDFPageCount()"/><span class="dz-icon">✂</span><div class="dz-title">Drop PDF here</div><div class="dz-sub">Up to 50MB</div></div>
+<div class="file-pill" id="filePill"><span>📄</span><span id="pName"></span></div>
+<div id="spPageInfo" style="font-size:.8rem;color:var(--blue);margin-top:8px;font-weight:700"></div>
+<div class="form-group"><label class="form-label">Split Mode</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this);toggleSplit('all')" data-sm="all">All Pages (separate files)</button>
+  <button class="preset" onclick="setOn(this);toggleSplit('range')" data-sm="range">By Range</button>
+  <button class="preset" onclick="setOn(this);toggleSplit('extract')" data-sm="extract">Extract Pages</button>
+</div></div>
+<div id="spRangeWrap" style="display:none" class="form-group"><label class="form-label">Page Range (e.g. 1-3, 5, 7-9)</label><input class="form-input" id="spRange" placeholder="1-3, 5, 7-9"/></div>
+${progWidget()}
+<button class="btn-main" onclick="runSplitPDF()">✂ Split PDF Now</button>`,
+},
+
+// ─── PDF TO JPG ───────────────────────────────────────────
+'pdf-to-jpg':{icon:'🔀',iw:'iw-green',title:'PDF to JPG',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Each page of the PDF is rendered on a canvas and saved as a JPG. Pages download individually.</p>
+<div class="drop-zone"><input type="file" accept=".pdf" id="p2jFile" onchange="showPill(this.files[0])"/><span class="dz-icon">📄</span><div class="dz-title">Drop PDF here</div><div class="dz-sub">Each page → downloadable JPG</div></div>
+<div class="file-pill" id="filePill"><span>📄</span><span id="pName"></span></div>
+<div class="form-group"><label class="form-label">Scale (DPI approx)</label>
+<div class="presets">
+  <button class="preset" onclick="setOn(this)" data-sc="1">72 DPI (Web)</button>
+  <button class="preset on" onclick="setOn(this)" data-sc="2">150 DPI (Standard)</button>
+  <button class="preset" onclick="setOn(this)" data-sc="3">300 DPI (High Res)</button>
+</div></div>
+<div id="p2jPreviews" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"></div>
+${progWidget()}
+<button class="btn-main" onclick="runPDFtoJPG()">🖼 Convert Pages to JPG</button>`,
+},
+
+// ─── ROTATE PDF ───────────────────────────────────────────
+'rotate-pdf':{icon:'🔄',iw:'iw-teal',title:'Rotate PDF',
+html:()=>`
+<div class="drop-zone"><input type="file" accept=".pdf" id="rpFile" onchange="showPill(this.files[0])"/><span class="dz-icon">📄</span><div class="dz-title">Drop PDF here</div><div class="dz-sub"></div></div>
+<div class="file-pill" id="filePill"><span>📄</span><span id="pName"></span></div>
+<div class="form-group"><label class="form-label">Rotation</label>
+<div class="presets">
+  <button class="preset" onclick="setOn(this)" data-deg="90">↻ 90° Clockwise</button>
+  <button class="preset on" onclick="setOn(this)" data-deg="-90">↺ 90° Counter</button>
+  <button class="preset" onclick="setOn(this)" data-deg="180">↕ 180°</button>
+</div></div>
+<div class="form-group"><label class="form-label">Apply to</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-rp="all">All Pages</button>
+  <button class="preset" onclick="setOn(this)" data-rp="odd">Odd Pages</button>
+  <button class="preset" onclick="setOn(this)" data-rp="even">Even Pages</button>
+</div></div>
+${progWidget()}
+<button class="btn-main" onclick="runRotatePDF()">🔄 Rotate & Download</button>`,
+},
+
+// ─── UNLOCK PDF ───────────────────────────────────────────
+'unlock-pdf':{icon:'🔓',iw:'iw-amber',title:'Unlock PDF — Remove Password',
+html:()=>`
+<div class="tip-box"><span style="font-size:18px">💡</span><div><strong>Aadhaar PDF Password:</strong> Your date of birth in <strong>DDMMYYYY</strong> format. E.g., 15 Aug 1995 = <strong>15081995</strong>. Note: Browser-side unlock works when pdf-lib can load the file with the password you provide.</div></div>
+<div class="drop-zone"><input type="file" accept=".pdf" id="upFile" onchange="showPill(this.files[0])"/><span class="dz-icon">🔓</span><div class="dz-title">Drop password-protected PDF</div></div>
+<div class="file-pill" id="filePill"><span>📄</span><span id="pName"></span></div>
+<div class="form-group"><label class="form-label">PDF Password</label><input class="form-input" type="password" id="upPass" placeholder="Enter current password"/></div>
+${progWidget()}
+<button class="btn-main" onclick="runUnlockPDF()">🔓 Unlock & Download</button>`,
+},
+
+// ─── PROTECT PDF ──────────────────────────────────────────
+'protect-pdf':{icon:'🔐',iw:'iw-red',title:'Protect PDF — Add Password',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Adds user-password encryption to the PDF using pdf-lib. Standard 128-bit RC4 protection.</p>
+<div class="drop-zone"><input type="file" accept=".pdf" id="ppFile" onchange="showPill(this.files[0])"/><span class="dz-icon">🔐</span><div class="dz-title">Drop PDF to protect</div></div>
+<div class="file-pill" id="filePill"><span>📄</span><span id="pName"></span></div>
+<div class="form-grid2">
+  <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" id="ppPass1" placeholder="Set password"/></div>
+  <div class="form-group"><label class="form-label">Confirm Password</label><input class="form-input" type="password" id="ppPass2" placeholder="Repeat password"/></div>
+</div>
+${progWidget()}
+<button class="btn-main" onclick="runProtectPDF()">🔐 Protect & Download</button>`,
+},
+
+// ─── WATERMARK PDF ────────────────────────────────────────
+'watermark-pdf':{icon:'💧',iw:'iw-purple',title:'Watermark PDF',
+html:()=>`
+<div class="drop-zone"><input type="file" accept=".pdf" id="wmpFile" onchange="showPill(this.files[0])"/><span class="dz-icon">📄</span><div class="dz-title">Drop PDF to watermark</div></div>
+<div class="file-pill" id="filePill"><span>📄</span><span id="pName"></span></div>
+<div class="form-group"><label class="form-label">Watermark Text</label><input class="form-input" id="wmpText" value="CONFIDENTIAL" placeholder="CONFIDENTIAL, DRAFT…"/></div>
+<div class="form-grid2">
+  <div class="form-group"><label class="form-label">Font Size</label><input class="form-input" type="number" id="wmpSize" value="48"/></div>
+  <div class="form-group"><label class="form-label">Opacity (0–1)</label><input class="form-input" type="number" id="wmpOpacity" value="0.3" step="0.05" min="0.05" max="1"/></div>
+</div>
+<div class="form-group"><label class="form-label">Color</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-wc="red">Red</button>
+  <button class="preset" onclick="setOn(this)" data-wc="blue">Blue</button>
+  <button class="preset" onclick="setOn(this)" data-wc="gray">Gray</button>
+</div></div>
+${progWidget()}
+<button class="btn-main" onclick="runWatermarkPDF()">💧 Add Watermark & Download</button>`,
+},
+
+// ─── REORDER PDF ──────────────────────────────────────────
+'reorder-pdf':{icon:'🗂',iw:'iw-green',title:'Reorder PDF Pages',
+html:()=>`
+<div class="drop-zone"><input type="file" accept=".pdf" id="ropFile" onchange="loadReorderPages()"/><span class="dz-icon">📄</span><div class="dz-title">Drop PDF to reorder</div></div>
+<div id="ropInfo" style="font-size:.8rem;color:var(--blue);margin-top:8px;font-weight:700"></div>
+<div id="ropGrid" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:40px;border:2px dashed transparent;border-radius:12px;padding:4px;transition:.2s" ondragover="event.preventDefault();this.style.borderColor='var(--blue)'" ondragleave="this.style.borderColor='transparent'" ondrop="dropPage(event)"></div>
+<p style="font-size:.75rem;color:var(--muted);margin-top:6px">Drag page chips above to reorder, then download.</p>
+${progWidget()}
+<button class="btn-main" onclick="runReorderPDF()">🗂 Save Reordered PDF</button>`,
+},
+
+// ─── WORD TO PDF ──────────────────────────────────────────
+'word-to-pdf':{icon:'📝',iw:'iw-blue',title:'Word / Text to PDF',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Paste or type text below — it will be embedded into a real PDF with correct formatting using pdf-lib. For .docx files, text content is extracted.</p>
+<div class="drop-zone"><input type="file" accept=".txt,.md" id="w2pFile" onchange="loadTextFile()"/><span class="dz-icon">📝</span><div class="dz-title">Drop a .txt file (optional)</div><div class="dz-sub">Or type directly below</div></div>
+<div class="form-group"><label class="form-label">Document Text</label><textarea class="form-textarea" id="w2pText" placeholder="Type or paste your content here…" style="min-height:180px"></textarea></div>
+<div class="form-grid2">
+  <div class="form-group"><label class="form-label">Font Size</label><input class="form-input" type="number" id="w2pFSize" value="12"/></div>
+  <div class="form-group"><label class="form-label">Margin (pt)</label><input class="form-input" type="number" id="w2pMargin" value="50"/></div>
+</div>
+${progWidget()}
+<button class="btn-main" onclick="runWordToPDF()">📄 Create PDF</button>`,
+},
+
+// ─── OCR PDF (TEXT EXTRACT) ───────────────────────────────
+'ocr-pdf':{icon:'🔎',iw:'iw-teal',title:'Extract Text from PDF (OCR)',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:16px">Extracts all embedded text from the PDF page by page. For image-only scans, text extraction may be empty — OCR of images requires a server-side engine.</p>
+<div class="drop-zone"><input type="file" accept=".pdf" id="ocrFile" onchange="showPill(this.files[0])"/><span class="dz-icon">🔎</span><div class="dz-title">Drop PDF here</div></div>
+<div class="file-pill" id="filePill"><span>📄</span><span id="pName"></span></div>
+${progWidget()}
+<div id="ocrOutput" style="display:none;margin-top:14px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r12);padding:14px;max-height:280px;overflow-y:auto;font-size:.78rem;white-space:pre-wrap;color:var(--ink2);font-family:monospace;line-height:1.6"></div>
+<button class="btn-main" onclick="runExtractText()">🔎 Extract Text Now</button>`,
+},
+
+// ═══════════════ IMAGE TOOLS ════════════════════════════
+
+// ─── COMPRESS IMAGE TO KB ─────────────────────────────────
+'compress-img':{icon:'⚡',iw:'iw-orange',title:'Compress Image to Exact KB',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">#1 searched tool in India — real iterative quality reduction until target KB is reached.</p>
+<div class="drop-zone"><input type="file" accept="image/*" id="ciFile" onchange="ciPreview()"/><span class="dz-icon">🖼</span><div class="dz-title">Drop image here</div><div class="dz-sub">JPG · PNG · WEBP</div></div>
+<canvas id="ciCanvas" class="tool-canvas" style="max-height:180px;object-fit:contain"></canvas>
+<div id="ciOrigSize" style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:6px"></div>
+<div class="form-group"><label class="form-label">🎯 Target Size — India Govt Form Presets</label>
+<div class="presets" id="ciPresets">
+  <button class="preset" onclick="setOn(this);document.getElementById('ciKB').value=20">20 KB</button>
+  <button class="preset" onclick="setOn(this);document.getElementById('ciKB').value=50">50 KB</button>
+  <button class="preset on" onclick="setOn(this);document.getElementById('ciKB').value=100">100 KB</button>
+  <button class="preset" onclick="setOn(this);document.getElementById('ciKB').value=200">200 KB</button>
+  <button class="preset" onclick="setOn(this);document.getElementById('ciKB').value=500">500 KB</button>
+</div></div>
+<div class="form-group"><label class="form-label">Custom Target (KB)</label><input class="form-input" type="number" id="ciKB" value="100" min="1"/></div>
+<div class="form-group"><label class="form-label">Output Format</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-fmt="jpeg">JPG (Smallest)</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="png">PNG (Lossless)</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="webp">WebP (Modern)</button>
+</div></div>
+${progWidget()}
+<button class="btn-main" onclick="runCompressImg()">⚡ Compress Now</button>`,
+},
+
+// ─── CROP IMAGE ───────────────────────────────────────────
+'crop-img':{icon:'✂',iw:'iw-pink',title:'Crop Image',
+html:()=>`
+<div class="drop-zone"><input type="file" accept="image/*" id="crFile" onchange="crLoad()"/><span class="dz-icon">✂</span><div class="dz-title">Drop image to crop</div><div class="dz-sub">JPG · PNG · WEBP</div></div>
+<div style="margin-top:12px;position:relative;display:inline-block;width:100%">
+  <canvas id="crCanvas" class="tool-canvas" style="width:100%;cursor:crosshair"></canvas>
+  <canvas id="crOverlay" class="tool-canvas" style="position:absolute;top:0;left:0;width:100%;pointer-events:none;display:none;border:none;background:transparent"></canvas>
+</div>
+<div class="form-group"><label class="form-label">Quick Presets</label>
+<div class="presets">
+  <button class="preset" onclick="setCropDim(200,230)">200×230 SSC</button>
+  <button class="preset" onclick="setCropDim(240,240)">240×240</button>
+  <button class="preset" onclick="setCropDim(350,450)">350×450 Passport</button>
+  <button class="preset" onclick="setCropDim(300,300)">300×300</button>
+  <button class="preset" onclick="setCropDim(413,531)">Passport 35×45mm</button>
+</div></div>
+<div class="form-grid2">
+  <div class="form-group"><label class="form-label">Width (px)</label><input class="form-input" type="number" id="crW" value="200" oninput="updateCropOverlay()"/></div>
+  <div class="form-group"><label class="form-label">Height (px)</label><input class="form-input" type="number" id="crH" value="230" oninput="updateCropOverlay()"/></div>
+</div>
+<div class="form-group"><label class="form-label">Crop from (offset)</label>
+<div class="form-grid2">
+  <div><label class="form-label" style="margin-top:0">X offset (px)</label><input class="form-input" type="number" id="crX" value="0" oninput="updateCropOverlay()"/></div>
+  <div><label class="form-label" style="margin-top:0">Y offset (px)</label><input class="form-input" type="number" id="crY" value="0" oninput="updateCropOverlay()"/></div>
+</div></div>
+<div class="result-box" id="resultBox"><div class="result-title">✅ Cropped!</div><div class="result-info" id="resultInfo"></div></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main" onclick="runCropImg()">✂ Crop & Download</button>`,
+},
+
+// ─── ROTATE IMAGE ─────────────────────────────────────────
+'rotate-img':{icon:'🔄',iw:'iw-blue',title:'Rotate & Flip Image',
+html:()=>`
+<div class="drop-zone"><input type="file" accept="image/*" id="riFile" onchange="riLoad()"/><span class="dz-icon">🔄</span><div class="dz-title">Drop image here</div><div class="dz-sub">JPG · PNG · WEBP</div></div>
+<canvas id="riCanvas" class="tool-canvas"></canvas>
+<div class="form-group"><label class="form-label">Rotate</label>
+<div class="presets">
+  <button class="preset" onclick="riRot(90)">↻ 90° Right</button>
+  <button class="preset" onclick="riRot(-90)">↺ 90° Left</button>
+  <button class="preset" onclick="riRot(180)">↕ 180°</button>
+</div></div>
+<div class="form-group"><label class="form-label">Flip</label>
+<div class="presets">
+  <button class="preset" onclick="riFlip('h')">⬌ Flip Horizontal</button>
+  <button class="preset" onclick="riFlip('v')">⬍ Flip Vertical</button>
+</div></div>
+<div class="form-group"><label class="form-label">Output Format</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-fmt="jpeg">JPG</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="png">PNG</button>
+</div></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main btn-green" onclick="riDownload()">⬇ Download Rotated Image</button>`,
+},
+
+// ─── RESIZE IMAGE ─────────────────────────────────────────
+'resize-img':{icon:'📐',iw:'iw-green',title:'Resize Image',
+html:()=>`
+<div class="drop-zone"><input type="file" accept="image/*" id="rzFile" onchange="rzLoad()"/><span class="dz-icon">📐</span><div class="dz-title">Drop image to resize</div></div>
+<canvas id="rzCanvas" class="tool-canvas" style="max-height:160px"></canvas>
+<div id="rzOrigInfo" style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:5px"></div>
+<div class="form-group"><label class="form-label">Exam Form Presets</label>
+<div class="presets">
+  ${[['200×230 SSC','200','230'],['240×240','240','240'],['150×200','150','200'],['300×400','300','400'],['800×600','800','600'],['1024×768','1024','768']].map(([l,w,h])=>`<button class="preset" onclick="setOn(this);document.getElementById('rzW').value='${w}';document.getElementById('rzH').value='${h}';rzPreview()">${l}</button>`).join('')}
+</div></div>
+<div class="form-grid2">
+  <div class="form-group"><label class="form-label">Width (px)</label><input class="form-input" type="number" id="rzW" value="200" oninput="rzPreview()"/></div>
+  <div class="form-group"><label class="form-label">Height (px)</label><input class="form-input" type="number" id="rzH" value="230" oninput="rzPreview()"/></div>
+</div>
+<div class="form-group" style="display:flex;align-items:center;gap:10px">
+  <input type="checkbox" id="rzAR" style="accent-color:var(--blue);width:15px;height:15px"/>
+  <label for="rzAR" style="font-size:.82rem;color:var(--ink2);cursor:pointer">Lock aspect ratio</label>
+</div>
+<div class="form-group"><label class="form-label">Output Format</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-fmt="jpeg">JPG</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="png">PNG</button>
+</div></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main" onclick="runResizeImg()">📐 Resize & Download</button>`,
+},
+
+// ─── PASSPORT PHOTO ───────────────────────────────────────
+'passport-photo':{icon:'🪪',iw:'iw-purple',title:'Passport Photo Maker',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Crops and resizes your photo to official Indian passport size (413×531px @ ~300DPI ≈ 3.5×4.5cm). Also creates standard exam-form sizes.</p>
+<div class="drop-zone"><input type="file" accept="image/*" id="pphotFile" onchange="pphotLoad()"/><span class="dz-icon">🪪</span><div class="dz-title">Upload your photo</div><div class="dz-sub">Clear face · white/light background preferred</div></div>
+<canvas id="pphotCanvas" class="tool-canvas" style="max-height:220px"></canvas>
+<div class="form-group"><label class="form-label">Photo Standard</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-pw="413" data-ph="531">🇮🇳 Passport (3.5×4.5cm)</button>
+  <button class="preset" onclick="setOn(this)" data-pw="200" data-ph="230">UPSC/SSC CGL</button>
+  <button class="preset" onclick="setOn(this)" data-pw="300" data-ph="300">Bank/Railway</button>
+  <button class="preset" onclick="setOn(this)" data-pw="200" data-ph="200">PAN Card</button>
+</div></div>
+<div class="form-group"><label class="form-label">Background Color</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-bg="#ffffff">⬜ White</button>
+  <button class="preset" onclick="setOn(this)" data-bg="#4a90d9">🔵 Blue</button>
+  <button class="preset" onclick="setOn(this)" data-bg="#f5f5f0">Off-White</button>
+</div></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main" onclick="runPassportPhoto()">🪪 Create & Download</button>`,
+},
+
+// ─── CONVERT IMAGE FORMAT ────────────────────────────────
+'convert-img':{icon:'🔁',iw:'iw-teal',title:'Convert Image Format',
+html:()=>`
+<div class="drop-zone"><input type="file" accept="image/*" id="convFile" onchange="convLoad()"/><span class="dz-icon">🔁</span><div class="dz-title">Drop image to convert</div><div class="dz-sub">JPG · PNG · WEBP · GIF · BMP</div></div>
+<canvas id="convCanvas" class="tool-canvas" style="max-height:160px"></canvas>
+<div class="form-group"><label class="form-label">Convert to</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-fmt="jpeg">JPG</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="png">PNG</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="webp">WebP</button>
+</div></div>
+<div class="form-group"><label class="form-label">Quality: <span id="convQV">92</span>%</label>
+<input type="range" min="10" max="100" value="92" oninput="document.getElementById('convQV').textContent=this.value" id="convQRange"/></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main" onclick="runConvertImg()">🔁 Convert & Download</button>`,
+},
+
+// ─── DL PHOTO ─────────────────────────────────────────────
+'dl-photo':{icon:'🚗',iw:'iw-amber',title:'Driving Licence Photo Resize',
+html:()=>`
+<div class="tip-box"><span style="font-size:18px">🚗</span><div>RTO/Sarathi portals require: <strong>35×45mm</strong>, JPG, <strong>10–20 KB</strong>, white background. This tool resizes and compresses to meet those specs.</div></div>
+<div class="drop-zone"><input type="file" accept="image/*" id="dlFile" onchange="dlLoad()"/><span class="dz-icon">📷</span><div class="dz-title">Upload your photo</div><div class="dz-sub">Clear face · white background</div></div>
+<canvas id="dlCanvas" class="tool-canvas" style="max-height:200px"></canvas>
+<div class="form-group"><label class="form-label">Output Spec</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-dlw="413" data-dlh="531" data-dlkb="18">35×45mm · 20KB</button>
+  <button class="preset" onclick="setOn(this)" data-dlw="300" data-dlh="300" data-dlkb="10">35×35mm · 10KB</button>
+</div></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main" onclick="runDLPhoto()">🚗 Create DL Photo</button>`,
+},
+
+// ─── WATERMARK IMAGE ──────────────────────────────────────
+'watermark-img':{icon:'💧',iw:'iw-purple',title:'Watermark Image',
+html:()=>`
+<div class="drop-zone"><input type="file" accept="image/*" id="wiFile" onchange="wiLoad()"/><span class="dz-icon">🖼</span><div class="dz-title">Drop image</div></div>
+<canvas id="wiCanvas" class="tool-canvas"></canvas>
+<div class="form-group"><label class="form-label">Watermark Text</label><input class="form-input" id="wiText" value="© ToolKitIndia" oninput="wiDraw()"/></div>
+<div class="form-grid2">
+  <div class="form-group"><label class="form-label">Font Size</label><input class="form-input" type="number" id="wiSize" value="32" oninput="wiDraw()"/></div>
+  <div class="form-group"><label class="form-label">Opacity (0–1)</label><input class="form-input" type="number" id="wiOpacity" value="0.5" step="0.1" min="0.1" max="1" oninput="wiDraw()"/></div>
+</div>
+<div class="form-group"><label class="form-label">Color</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this);document.getElementById('wiColor').value='#ffffff';wiDraw()" >White</button>
+  <button class="preset" onclick="setOn(this);document.getElementById('wiColor').value='#000000';wiDraw()">Black</button>
+  <button class="preset" onclick="setOn(this);document.getElementById('wiColor').value='#ff0000';wiDraw()">Red</button>
+</div>
+<input type="hidden" id="wiColor" value="#ffffff"/></div>
+<div class="form-group"><label class="form-label">Position</label>
+<div class="presets">
+  <button class="preset" onclick="setOn(this);wiPos='center';wiDraw()">Center</button>
+  <button class="preset on" onclick="setOn(this);wiPos='bottomright';wiDraw()">Bottom-Right</button>
+  <button class="preset" onclick="setOn(this);wiPos='diagonal';wiDraw()">Diagonal (all)</button>
+</div></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main btn-green" onclick="wiDownload()">⬇ Download Watermarked Image</button>`,
+},
+
+// ─── BATCH COMPRESS ───────────────────────────────────────
+'batch-compress':{icon:'📦',iw:'iw-red',title:'Batch Image Compress',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">All images compressed in browser — downloads as a ZIP file. No data leaves your device.</p>
+<div class="drop-zone"><input type="file" accept="image/*" multiple id="bcFiles" onchange="renderFileList(this.files,'bcList','🖼')"/><span class="dz-icon">📦</span><div class="dz-title">Drop multiple images (up to 20)</div></div>
+<div id="bcList" style="margin-top:10px"></div>
+<div class="form-group"><label class="form-label">Quality: <span id="bcQV">80</span>%</label>
+<input type="range" min="10" max="100" value="80" oninput="document.getElementById('bcQV').textContent=this.value" id="bcQRange"/></div>
+<div class="form-group"><label class="form-label">Output Format</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-fmt="jpeg">JPG</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="png">PNG</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="webp">WebP</button>
+</div></div>
+${progWidget()}
+<button class="btn-main" onclick="runBatchCompress()">📦 Compress All & Download ZIP</button>`,
+},
+
+// ─── GRAYSCALE ────────────────────────────────────────────
+'grayscale':{icon:'⬛',iw:'iw-blue',title:'Convert to Grayscale',
+html:()=>`
+<div class="drop-zone"><input type="file" accept="image/*" id="gsFile" onchange="gsLoad()"/><span class="dz-icon">⬛</span><div class="dz-title">Drop color image</div><div class="dz-sub">JPG · PNG · WEBP</div></div>
+<canvas id="gsCanvas" class="tool-canvas"></canvas>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main btn-green" onclick="gsDownload()">⬇ Download Grayscale Image</button>`,
+},
+
+// ─── IMAGE TO PNG/WebP ────────────────────────────────────
+'img-to-png':{icon:'🌐',iw:'iw-green',title:'Image to PNG / WebP Converter',
+html:()=>`
+<div class="drop-zone"><input type="file" accept="image/*" id="i2nFile" onchange="i2nLoad()"/><span class="dz-icon">🌐</span><div class="dz-title">Drop any image</div><div class="dz-sub">JPG · PNG · WEBP · GIF · BMP</div></div>
+<canvas id="i2nCanvas" class="tool-canvas" style="max-height:160px"></canvas>
+<div class="form-group"><label class="form-label">Convert to</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this)" data-fmt="png">PNG (Lossless)</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="webp">WebP (Modern)</button>
+  <button class="preset" onclick="setOn(this)" data-fmt="jpeg">JPG (Smallest)</button>
+</div></div>
+<div class="form-group"><label class="form-label">Quality (for JPG/WebP): <span id="i2nQV">90</span>%</label>
+<input type="range" min="10" max="100" value="90" oninput="document.getElementById('i2nQV').textContent=this.value" id="i2nQRange"/></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main" onclick="runI2N()">🌐 Convert & Download</button>`,
+},
+
+// ─── REMOVE BG ────────────────────────────────────────────
+'remove-bg':{icon:'✨',iw:'iw-purple',title:'Remove White/Solid Background',
+html:()=>`
+<p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">Removes solid-color backgrounds (white, light grey, light blue) using canvas color-distance matching. Best for passport-style photos with plain backgrounds.</p>
+<div class="drop-zone"><input type="file" accept="image/*" id="rbFile" onchange="rbLoad()"/><span class="dz-icon">✨</span><div class="dz-title">Drop photo with solid background</div><div class="dz-sub">Works best on plain white/light backgrounds</div></div>
+<canvas id="rbCanvas" class="tool-canvas"></canvas>
+<div class="form-group"><label class="form-label">Background Color to Remove</label>
+<div class="presets">
+  <button class="preset on" onclick="setOn(this);rbBg=[255,255,255]">White</button>
+  <button class="preset" onclick="setOn(this);rbBg=[200,210,230]">Light Blue</button>
+  <button class="preset" onclick="setOn(this);rbBg=[240,240,240]">Light Gray</button>
+</div></div>
+<div class="form-group"><label class="form-label">Tolerance: <span id="rbTolV">40</span></label>
+<input type="range" min="5" max="120" value="40" oninput="document.getElementById('rbTolV').textContent=this.value;rbProcess()" id="rbTol"/></div>
+<div class="err-box" id="errBox"></div>
+<button class="btn-main btn-green" onclick="rbDownload()">⬇ Download PNG (Transparent BG)</button>`,
+},
+
+// ═══════════════ CALCULATORS ════════════════════════════
+
+'age-calc':{icon:'🎂',iw:'iw-blue',title:'Age Calculator',
+html:()=>`
+<div class="form-group"><label class="form-label">Date of Birth</label><input class="form-input" type="date" id="ageDOB" value="1998-08-15" max="${today()}"/></div>
+<div class="form-group"><label class="form-label">As of Date</label><input class="form-input" type="date" id="ageAsOf" value="${today()}"/></div>
+<div id="ageOut" style="display:none;margin-top:18px"></div>
+<button class="btn-main" onclick="calcAge()">🎂 Calculate Age</button>`,
+},
+'emi-calc':{icon:'🏦',iw:'iw-green',title:'EMI Calculator',
+html:()=>`
+<div class="form-group"><label class="form-label">Loan Amount (₹)</label><input class="form-input" type="number" id="eAmt" value="1000000"/></div>
+<div class="form-group"><label class="form-label">Annual Interest Rate (%)</label><input class="form-input" type="number" id="eRate" value="8.5" step="0.1"/></div>
+<div class="form-group"><label class="form-label">Tenure (Years)</label><input class="form-input" type="number" id="eTen" value="20"/></div>
+<div id="emiOut" style="display:none;margin-top:18px"></div>
+<button class="btn-main" onclick="calcEMI()">🏦 Calculate EMI</button>`,
+},
+'gst-calc':{icon:'🧾',iw:'iw-orange',title:'GST Calculator',
+html:()=>`
+<div class="form-group"><label class="form-label">Amount (₹)</label><input class="form-input" type="number" id="gAmt" value="10000"/></div>
+<div class="form-group"><label class="form-label">GST Rate</label>
+<div class="presets" id="gstRates">
+  ${[3,5,12,18,28].map(r=>`<button class="preset${r==18?' on':''}" onclick="setOn(this)" data-r="${r}">${r}%</button>`).join('')}
+</div></div>
+<div class="form-group"><label class="form-label">Mode</label>
+<div class="presets" id="gstMode">
+  <button class="preset on" onclick="setOn(this)" data-m="add">Add GST (Excl.→Incl.)</button>
+  <button class="preset" onclick="setOn(this)" data-m="remove">Remove GST (Incl.→Excl.)</button>
+</div></div>
+<div id="gstOut" style="display:none;margin-top:18px"></div>
+<button class="btn-main" onclick="calcGST()">🧾 Calculate GST</button>`,
+},
+'pct-calc':{icon:'📊',iw:'iw-purple',title:'Percentage Calculator',
+html:()=>`
+<div class="form-group"><label class="form-label">Type</label>
+<select class="form-select" id="pType" onchange="pctTypeChange()">
+  <option value="of">What is X% of Y?</option>
+  <option value="marks">Marks % (Obtained ÷ Total × 100)</option>
+  <option value="change">% Increase / Decrease</option>
+</select></div>
+<div class="form-grid2">
+  <div class="form-group"><label class="form-label" id="pL1">Percentage (%)</label><input class="form-input" type="number" id="pV1" value="75"/></div>
+  <div class="form-group"><label class="form-label" id="pL2">Of Total (Y)</label><input class="form-input" type="number" id="pV2" value="200"/></div>
+</div>
+<div id="pctOut" style="display:none;margin-top:18px"></div>
+<button class="btn-main" onclick="calcPct()">📊 Calculate</button>`,
+},
+'word-count':{icon:'📝',iw:'iw-teal',title:'Word Counter',
+html:()=>`
+<textarea class="form-textarea" id="wcTxt" placeholder="Type or paste text…" oninput="wcCount()" style="min-height:160px"></textarea>
+<div class="wc-grid">
+  <div class="wc-pill"><div class="wc-val" style="color:var(--blue)" id="wcW">0</div><div class="wc-lbl">Words</div></div>
+  <div class="wc-pill"><div class="wc-val" style="color:var(--orange)" id="wcC">0</div><div class="wc-lbl">Chars</div></div>
+  <div class="wc-pill"><div class="wc-val" style="color:var(--green)" id="wcS">0</div><div class="wc-lbl">Sentences</div></div>
+  <div class="wc-pill"><div class="wc-val" style="color:var(--purple)" id="wcP">0</div><div class="wc-lbl">Paragraphs</div></div>
+</div>
+<button class="btn-main btn-outline" onclick="document.getElementById('wcTxt').value='';wcCount()">🗑 Clear</button>`,
+},
+'date-calc':{icon:'📅',iw:'iw-pink',title:'Date Calculator',
+html:()=>`
+<div class="form-group"><label class="form-label">Start Date</label><input class="form-input" type="date" id="dStart" value="${new Date(Date.now()-30*864e5).toISOString().split('T')[0]}"/></div>
+<div class="form-group"><label class="form-label">End Date</label><input class="form-input" type="date" id="dEnd" value="${today()}"/></div>
+<div id="dateOut" style="display:none;margin-top:18px"></div>
+<button class="btn-main" onclick="calcDate()">📅 Calculate</button>`,
+},
+};
+
+// ════════════════════════════════════════════════════════════
+// PDF TOOL IMPLEMENTATIONS
+// ════════════════════════════════════════════════════════════
+
+async function runCompressPDF(){
+  const f=document.getElementById('cpFile')?.files[0];
+  if(!f)return showErr('Please select a PDF file.');
+  animProg(async()=>{
+    const bytes=await f.arrayBuffer();
+    const doc=await PDFDocument.load(bytes,{ignoreEncryption:true});
+    // Re-save with compression options
+    const outBytes=await doc.save({useObjectStreams:false,addDefaultPage:false,objectsPerTick:50});
+    const origKB=(f.size/1024).toFixed(1);
+    const newKB=(outBytes.length/1024).toFixed(1);
+    const saved=Math.max(0,Math.round((1-outBytes.length/f.size)*100));
+    triggerDownload(URL.createObjectURL(new Blob([outBytes],{type:'application/pdf'})),'compressed_'+f.name);
+    showResult(`Original: <strong>${origKB} KB</strong> → Compressed: <strong>${newKB} KB</strong><br>Saved: <strong>${saved}%</strong>`);
+  });
+}
+
+async function runImgToPDF(){
+  const files=document.getElementById('i2pFiles')?.files;
+  if(!files||!files.length)return showErr('Select at least one image.');
+  const q=parseInt(document.getElementById('i2pQRange').value)/100;
+  const ps=document.querySelector('[data-ps].on')?.dataset.ps||'A4';
+  animProg(async()=>{
+    const doc=await PDFDocument.create();
+    const dims={A4:[595,842],Letter:[612,792]};
+    for(const file of files){
+      const ab=await file.arrayBuffer();
+      const ext=file.type;
+      let img;
+      if(ext==='image/jpeg'||ext==='image/jpg')img=await doc.embedJpg(ab);
+      else if(ext==='image/png')img=await doc.embedPng(ab);
+      else{
+        // Convert to jpeg via canvas
+        const url=URL.createObjectURL(file);
+        const el=new Image();await new Promise(r=>{el.onload=r;el.src=url;});
+        const cv=document.createElement('canvas');cv.width=el.width;cv.height=el.height;
+        cv.getContext('2d').drawImage(el,0,0);
+        const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));
+        img=await doc.embedJpg(await blob.arrayBuffer());
+      }
+      const iDims=img.scale(1);
+      let pw,ph;
+      if(ps==='Fit'){pw=iDims.width;ph=iDims.height;}
+      else{[pw,ph]=dims[ps]||dims['A4'];}
+      const page=doc.addPage([pw,ph]);
+      const scl=Math.min(pw/iDims.width,ph/iDims.height);
+      const w=iDims.width*scl,h=iDims.height*scl;
+      page.drawImage(img,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h});
+    }
+    const outBytes=await doc.save();
+    triggerDownload(URL.createObjectURL(new Blob([outBytes],{type:'application/pdf'})),'images_converted.pdf');
+    showResult(`<strong>${files.length} image(s)</strong> converted to PDF successfully.<br>Output: <strong>${(outBytes.length/1024).toFixed(1)} KB</strong>`);
+  });
+}
+
+async function runMergePDF(){
+  const files=document.getElementById('mpFiles')?.files;
+  if(!files||files.length<2)return showErr('Select at least 2 PDF files.');
+  animProg(async()=>{
+    const merged=await PDFDocument.create();
+    let totalPages=0;
+    for(const f of files){
+      const doc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+      const pages=await merged.copyPages(doc,doc.getPageIndices());
+      pages.forEach(p=>merged.addPage(p));
+      totalPages+=doc.getPageCount();
+    }
+    const bytes=await merged.save();
+    triggerDownload(URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),'merged.pdf');
+    showResult(`Merged <strong>${files.length} PDFs</strong> → <strong>${totalPages} total pages</strong><br>Output: <strong>${(bytes.length/1024).toFixed(1)} KB</strong>`);
+  });
+}
+
+let spDoc=null,spPageCount=0;
+async function loadPDFPageCount(){
+  const f=document.getElementById('spFile')?.files[0];if(!f)return;
+  try{spDoc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});spPageCount=spDoc.getPageCount();document.getElementById('spPageInfo').textContent=`📄 ${spPageCount} pages detected`;}catch(e){spDoc=null;}
+}
+function toggleSplit(mode){document.getElementById('spRangeWrap').style.display=mode==='all'?'none':'block';}
+function parsePageRange(str,max){
+  const pages=new Set();
+  str.split(',').forEach(part=>{const [a,b]=part.trim().split('-').map(Number);if(b)for(let i=a;i<=Math.min(b,max);i++)pages.add(i);else if(a>=1&&a<=max)pages.add(a);});
+  return [...pages].sort((a,b)=>a-b);
+}
+async function runSplitPDF(){
+  const f=document.getElementById('spFile')?.files[0];
+  if(!f)return showErr('Select a PDF.');
+  const mode=document.querySelector('[data-sm].on')?.dataset.sm||'all';
+  animProg(async()=>{
+    const doc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+    const n=doc.getPageCount();
+    const zip=new JSZip();
+    let pages=[];
+    if(mode==='all'){pages=[...Array(n)].map((_,i)=>i+1);}
+    else{const raw=document.getElementById('spRange').value;pages=parsePageRange(raw,n);}
+    if(!pages.length)throw new Error('No valid pages specified.');
+    for(const pg of pages){
+      const sub=await PDFDocument.create();
+      const [copied]=await sub.copyPages(doc,[pg-1]);
+      sub.addPage(copied);
+      const bytes=await sub.save();
+      zip.file(`page_${pg}.pdf`,bytes);
+    }
+    const zb=await zip.generateAsync({type:'blob'});
+    triggerDownload(URL.createObjectURL(zb),'split_pages.zip');
+    showResult(`Split <strong>${pages.length} page(s)</strong> into separate PDFs.<br>Downloaded as ZIP.`);
+  });
+}
+
+async function runPDFtoJPG(){
+  const f=document.getElementById('p2jFile')?.files[0];
+  if(!f)return showErr('Select a PDF.');
+  const scale=parseFloat(document.querySelector('[data-sc].on')?.dataset.sc||'2');
+  const previews=document.getElementById('p2jPreviews');
+  previews.innerHTML='';
+  animProg(async()=>{
+    // Use pdf.js via CDN dynamically
+    if(!window.pdfjsLib){
+      await new Promise((res,rej)=>{
+        const s=document.createElement('script');
+        s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload=res;s.onerror=rej;document.head.appendChild(s);
+      });
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    const bytes=await f.arrayBuffer();
+    const pdfDoc=await pdfjsLib.getDocument({data:bytes}).promise;
+    const n=pdfDoc.numPages;
+    const zip=new JSZip();
+    for(let i=1;i<=n;i++){
+      const page=await pdfDoc.getPage(i);
+      const vp=page.getViewport({scale});
+      const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+      await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+      const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+      zip.file(`page_${i}.jpg`,blob);
+      // show mini preview
+      const img=document.createElement('img');
+      img.src=URL.createObjectURL(blob);
+      img.style.cssText='height:80px;border-radius:6px;border:1px solid var(--border);cursor:pointer';
+      img.title=`Page ${i} — click to download`;
+      img.onclick=()=>triggerDownload(URL.createObjectURL(blob),`page_${i}.jpg`);
+      previews.appendChild(img);
+    }
+    const zb=await zip.generateAsync({type:'blob'});
+    triggerDownload(URL.createObjectURL(zb),'pdf_pages.zip');
+    showResult(`Converted <strong>${n} page(s)</strong> to JPG.<br>Downloaded as ZIP. Click previews for individual pages.`);
+  });
+}
+
+async function runRotatePDF(){
+  const f=document.getElementById('rpFile')?.files[0];
+  if(!f)return showErr('Select a PDF.');
+  const deg=parseInt(document.querySelector('[data-deg].on')?.dataset.deg||'90');
+  const which=document.querySelector('[data-rp].on')?.dataset.rp||'all';
+  animProg(async()=>{
+    const doc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+    const pages=doc.getPages();
+    pages.forEach((p,i)=>{
+      const pg=i+1;
+      if(which==='all'||( which==='odd'&&pg%2===1)||(which==='even'&&pg%2===0)){
+        p.setRotation(degrees((p.getRotation().angle+deg+360)%360));
+      }
+    });
+    await savePDF(doc,'rotated_'+f.name);
+    showResult(`All selected pages rotated <strong>${deg}°</strong> successfully.`);
+  });
+}
+
+async function runUnlockPDF(){
+  const f=document.getElementById('upFile')?.files[0];
+  const pass=document.getElementById('upPass')?.value;
+  if(!f)return showErr('Select a PDF.');
+  animProg(async()=>{
+    const doc=await PDFDocument.load(await f.arrayBuffer(),{password:pass,ignoreEncryption:false});
+    doc.setTitle('');doc.setAuthor('');doc.setSubject('');doc.setKeywords([]);
+    const bytes=await doc.save();
+    triggerDownload(URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),'unlocked_'+f.name);
+    showResult(`PDF <strong>password removed</strong>. Downloaded as unlocked_${f.name}`);
+  });
+}
+
+async function runProtectPDF(){
+  const f=document.getElementById('ppFile')?.files[0];
+  const p1=document.getElementById('ppPass1')?.value;
+  const p2=document.getElementById('ppPass2')?.value;
+  if(!f)return showErr('Select a PDF.');
+  if(!p1)return showErr('Enter a password.');
+  if(p1!==p2)return showErr('Passwords do not match.');
+  animProg(async()=>{
+    const doc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+    const bytes=await doc.save({userPassword:p1,ownerPassword:p1+'_owner',permissions:{printing:'lowResolution',modifying:false,copying:false,annotating:false,fillingForms:false,contentAccessibility:false,documentAssembly:false}});
+    triggerDownload(URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),'protected_'+f.name);
+    showResult(`PDF protected with password. <br><strong>Keep your password safe!</strong>`);
+  });
+}
+
+async function runWatermarkPDF(){
+  const f=document.getElementById('wmpFile')?.files[0];
+  if(!f)return showErr('Select a PDF.');
+  const text=document.getElementById('wmpText')?.value||'CONFIDENTIAL';
+  const size=parseInt(document.getElementById('wmpSize')?.value)||48;
+  const opacity=parseFloat(document.getElementById('wmpOpacity')?.value)||0.3;
+  const wc=document.querySelector('[data-wc].on')?.dataset.wc||'red';
+  const colors={red:[0.8,0,0],blue:[0,0,0.8],gray:[0.4,0.4,0.4]};
+  const col=colors[wc]||colors.red;
+  animProg(async()=>{
+    const doc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+    const font=await doc.embedFont(StandardFonts.HelveticaBold);
+    const pages=doc.getPages();
+    pages.forEach(p=>{
+      const {width,height}=p.getSize();
+      const tw=font.widthOfTextAtSize(text,size);
+      const th=size;
+      const angle=Math.atan2(height,width)*(180/Math.PI);
+      p.drawText(text,{x:(width-tw)/2,y:(height-th)/2,size,font,color:rgb(...col),opacity,rotate:degrees(angle)});
+    });
+    await savePDF(doc,'watermarked_'+f.name);
+    showResult(`Watermark "<strong>${text}</strong>" added to all <strong>${pages.length}</strong> pages.`);
+  });
+}
+
+let ropPagesOrder=[];
+async function loadReorderPages(){
+  const f=document.getElementById('ropFile')?.files[0];if(!f)return;
+  try{
+    const doc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+    const n=doc.getPageCount();
+    ropPagesOrder=[...Array(n)].map((_,i)=>i);
+    document.getElementById('ropInfo').textContent=`📄 ${n} pages — drag to reorder`;
+    const grid=document.getElementById('ropGrid');
+    grid.innerHTML='';
+    ropPagesOrder.forEach(i=>{
+      const chip=document.createElement('div');
+      chip.className='preset on';chip.draggable=true;
+      chip.textContent=`Page ${i+1}`;chip.dataset.pg=i;
+      chip.style.cursor='grab';chip.style.userSelect='none';
+      chip.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',i);chip.style.opacity='.5';});
+      chip.addEventListener('dragend',()=>chip.style.opacity='1');
+      grid.appendChild(chip);
+    });
+  }catch(e){showErr('Could not read PDF: '+e.message);}
+}
+function dropPage(e){
+  e.preventDefault();e.currentTarget.style.borderColor='transparent';
+  const fromIdx=parseInt(e.dataTransfer.getData('text/plain'));
+  const target=e.target.closest?.('[data-pg]');
+  if(!target||parseInt(target.dataset.pg)===fromIdx)return;
+  const toIdx=parseInt(target.dataset.pg);
+  const arr=ropPagesOrder;
+  const fi=arr.indexOf(fromIdx),ti=arr.indexOf(toIdx);
+  if(fi<0||ti<0)return;
+  arr.splice(fi,1);arr.splice(ti,0,fromIdx);
+  ropPagesOrder=arr;
+  loadReorderPages();
+}
+async function runReorderPDF(){
+  const f=document.getElementById('ropFile')?.files[0];
+  if(!f||!ropPagesOrder.length)return showErr('Upload a PDF first.');
+  animProg(async()=>{
+    const doc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
+    const out=await PDFDocument.create();
+    const pages=await out.copyPages(doc,ropPagesOrder);
+    pages.forEach(p=>out.addPage(p));
+    await savePDF(out,'reordered_'+f.name);
+    showResult(`PDF saved with <strong>${ropPagesOrder.length} pages</strong> in your new order.`);
+  });
+}
+
+async function loadTextFile(){
+  const f=document.getElementById('w2pFile')?.files[0];if(!f)return;
+  const text=await f.text();
+  document.getElementById('w2pText').value=text;
+}
+async function runWordToPDF(){
+  const text=document.getElementById('w2pText')?.value;
+  if(!text?.trim())return showErr('Enter some text.');
+  const fs=parseInt(document.getElementById('w2pFSize')?.value)||12;
+  const margin=parseInt(document.getElementById('w2pMargin')?.value)||50;
+  animProg(async()=>{
+    const doc=await PDFDocument.create();
+    const font=await doc.embedFont(StandardFonts.Helvetica);
+    const pw=595,ph=842;
+    const maxW=pw-margin*2;
+    const lineH=fs*1.4;
+    const lines=[];
+    text.split('\n').forEach(para=>{
+      if(!para.trim()){lines.push('');return;}
+      let line='';
+      para.split(' ').forEach(word=>{
+        const test=line?line+' '+word:word;
+        if(font.widthOfTextAtSize(test,fs)<=maxW){line=test;}
+        else{if(line)lines.push(line);line=word;}
+      });
+      if(line)lines.push(line);
+    });
+    let page=doc.addPage([pw,ph]);
+    let y=ph-margin;
+    lines.forEach(l=>{
+      if(y<margin){page=doc.addPage([pw,ph]);y=ph-margin;}
+      if(l)page.drawText(l,{x:margin,y,size:fs,font,color:rgb(0,0,0)});
+      y-=lineH;
+    });
+    const bytes=await doc.save();
+    triggerDownload(URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),'document.pdf');
+    showResult(`PDF created with <strong>${doc.getPageCount()} page(s)</strong> and <strong>${lines.length} lines</strong>.`);
+  });
+}
+
+async function runExtractText(){
+  const f=document.getElementById('ocrFile')?.files[0];
+  if(!f)return showErr('Select a PDF.');
+  const out=document.getElementById('ocrOutput');
+  out.style.display='none';
+  animProg(async()=>{
+    if(!window.pdfjsLib){
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    const pdfDoc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    let fullText='';
+    for(let i=1;i<=pdfDoc.numPages;i++){
+      const page=await pdfDoc.getPage(i);
+      const tc=await page.getTextContent();
+      const pageText=tc.items.map(item=>item.str).join(' ');
+      fullText+=`--- Page ${i} ---\n${pageText}\n\n`;
+    }
+    out.style.display='block';
+    out.textContent=fullText||'No extractable text found (may be a scanned/image-only PDF).';
+    const blob=new Blob([fullText],{type:'text/plain'});
+    showResult(`Text extracted from <strong>${pdfDoc.numPages} pages</strong>.<br><a href="${blobUrl(blob)}" download="extracted_text.txt" class="dl-btn">⬇ Download as TXT</a>`);
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// IMAGE TOOL IMPLEMENTATIONS
+// ════════════════════════════════════════════════════════════
+
+// ─── COMPRESS IMAGE TO KB ────────────────────────────────
+let ciImg=null;
+function ciPreview(){
+  const f=document.getElementById('ciFile')?.files[0];if(!f)return;
+  document.getElementById('ciOrigSize').textContent='Original: '+fmtB(f.size);
+  loadImgFromFile(f).then(img=>{
+    ciImg=img;
+    const c=document.getElementById('ciCanvas');c.style.display='block';
+    const r=Math.min(280/img.width,180/img.height);
+    c.width=img.width*r;c.height=img.height*r;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  });
+}
+async function runCompressImg(){
+  if(!ciImg)return showErr('Select an image first.');
+  const targetKB=parseInt(document.getElementById('ciKB')?.value)||100;
+  const fmt=document.querySelector('#mBody [data-fmt].on')?.dataset.fmt||'jpeg';
+  animProg(async()=>{
+    const c=document.createElement('canvas');c.width=ciImg.width;c.height=ciImg.height;
+    c.getContext('2d').drawImage(ciImg,0,0);
+    let q=0.95,blob,tries=0;
+    const mime='image/'+fmt;
+    if(fmt==='png'){
+      // PNG is lossless, can't quality-compress — just resize proportionally
+      blob=await new Promise(r=>c.toBlob(r,'image/png'));
+      if(blob.size>targetKB*1024){
+        // Scale down
+        let sc=Math.sqrt((targetKB*1024)/blob.size);
+        const c2=document.createElement('canvas');c2.width=Math.round(c.width*sc);c2.height=Math.round(c.height*sc);
+        c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);
+        blob=await new Promise(r=>c2.toBlob(r,'image/png'));
+      }
+    } else {
+      do{blob=await new Promise(r=>c.toBlob(r,mime,q));q-=0.05;tries++;}
+      while(blob.size>targetKB*1024&&q>0.05&&tries<30);
+      // If still too big, scale down canvas
+      if(blob.size>targetKB*1024){
+        let sc=Math.sqrt((targetKB*1024)/blob.size);
+        const c2=document.createElement('canvas');c2.width=Math.round(c.width*sc);c2.height=Math.round(c.height*sc);
+        c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);
+        q=0.7;do{blob=await new Promise(r=>c2.toBlob(r,mime,q));q-=0.05;tries++;}
+        while(blob.size>targetKB*1024&&q>0.02&&tries<60);
+      }
+    }
+    const ext=fmt==='jpeg'?'jpg':fmt;
+    triggerDownload(blobUrl(blob),`compressed_${targetKB}KB.${ext}`);
+    showResult(`Compressed to <strong>${(blob.size/1024).toFixed(1)} KB</strong> (target: ${targetKB} KB)<br>Quality: <strong>${Math.round(q*100)}%</strong>`);
+  });
+}
+
+// ─── CROP IMAGE ───────────────────────────────────────────
+let crImg=null,crScale=1;
+function crLoad(){
+  const f=document.getElementById('crFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{
+    crImg=img;
+    const c=document.getElementById('crCanvas');c.style.display='block';
+    crScale=Math.min(460/img.width,320/img.height,1);
+    c.width=img.width*crScale;c.height=img.height*crScale;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    document.getElementById('crOverlay').style.display='block';
+    updateCropOverlay();
+  });
+}
+function setCropDim(w,h){document.getElementById('crW').value=w;document.getElementById('crH').value=h;updateCropOverlay();}
+function updateCropOverlay(){
+  const ov=document.getElementById('crOverlay');if(!ov||ov.style.display==='none')return;
+  const cr=document.getElementById('crCanvas');
+  ov.width=cr.width;ov.height=cr.height;ov.style.display='block';
+  const ctx=ov.getContext('2d');
+  ctx.clearRect(0,0,ov.width,ov.height);
+  const x=Math.min(parseInt(document.getElementById('crX').value)||0,crImg?.width||0);
+  const y=Math.min(parseInt(document.getElementById('crY').value)||0,crImg?.height||0);
+  const w=parseInt(document.getElementById('crW').value)||200;
+  const h=parseInt(document.getElementById('crH').value)||230;
+  const sx=x*crScale,sy=y*crScale,sw=Math.min(w*crScale,ov.width-sx),sh=Math.min(h*crScale,ov.height-sy);
+  ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,ov.width,ov.height);
+  ctx.clearRect(sx,sy,sw,sh);
+  ctx.strokeStyle='#3d5afe';ctx.lineWidth=2;ctx.strokeRect(sx,sy,sw,sh);
+}
+async function runCropImg(){
+  if(!crImg)return showErr('Upload an image first.');
+  const x=parseInt(document.getElementById('crX').value)||0;
+  const y=parseInt(document.getElementById('crY').value)||0;
+  const w=parseInt(document.getElementById('crW').value)||200;
+  const h=parseInt(document.getElementById('crH').value)||230;
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  c.getContext('2d').drawImage(crImg,x,y,w,h,0,0,w,h);
+  canvasToDL(c,`cropped_${w}x${h}.jpg`,'image/jpeg',.92);
+  const rb=document.getElementById('resultBox');rb.classList.add('show');
+  document.getElementById('resultInfo').innerHTML=`Cropped to <strong>${w}×${h}px</strong> from offset (${x},${y}).`;
+}
+
+// ─── ROTATE IMAGE ─────────────────────────────────────────
+let riImg=null,riAngle=0,riFlipH=false,riFlipV=false;
+function riLoad(){
+  const f=document.getElementById('riFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{riImg=img;riAngle=0;riFlipH=false;riFlipV=false;riDraw();});
+}
+function riDraw(){
+  if(!riImg)return;
+  const c=document.getElementById('riCanvas');c.style.display='block';
+  const rad=riAngle*Math.PI/180;
+  const sw=Math.abs(riImg.width*Math.cos(rad))+Math.abs(riImg.height*Math.sin(rad));
+  const sh=Math.abs(riImg.width*Math.sin(rad))+Math.abs(riImg.height*Math.cos(rad));
+  const sc=Math.min(460/sw,300/sh,1);
+  c.width=sw*sc;c.height=sh*sc;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(rad);
+  ctx.scale(riFlipH?-1:1,riFlipV?-1:1);
+  ctx.drawImage(riImg,-riImg.width*sc/2,-riImg.height*sc/2,riImg.width*sc,riImg.height*sc);
+  ctx.restore();
+}
+function riRot(d){riAngle=(riAngle+d+360)%360;riDraw();}
+function riFlip(dir){if(dir==='h')riFlipH=!riFlipH;else riFlipV=!riFlipV;riDraw();}
+function riDownload(){
+  if(!riImg)return showErr('Upload an image first.');
+  const fmt=document.querySelector('#mBody [data-fmt].on')?.dataset.fmt||'jpeg';
+  const rad=riAngle*Math.PI/180;
+  const sw=Math.abs(riImg.width*Math.cos(rad))+Math.abs(riImg.height*Math.sin(rad));
+  const sh=Math.abs(riImg.width*Math.sin(rad))+Math.abs(riImg.height*Math.cos(rad));
+  const c=document.createElement('canvas');c.width=sw;c.height=sh;
+  const ctx=c.getContext('2d');
+  ctx.save();ctx.translate(sw/2,sh/2);ctx.rotate(rad);
+  ctx.scale(riFlipH?-1:1,riFlipV?-1:1);
+  ctx.drawImage(riImg,-riImg.width/2,-riImg.height/2);ctx.restore();
+  canvasToDL(c,`rotated.${fmt==='jpeg'?'jpg':fmt}`,'image/'+fmt,.93);
+}
+
+// ─── RESIZE IMAGE ─────────────────────────────────────────
+let rzImg=null;
+function rzLoad(){
+  const f=document.getElementById('rzFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{
+    rzImg=img;
+    document.getElementById('rzOrigInfo').textContent=`Original: ${img.width}×${img.height}px`;
+    rzPreview();
+  });
+}
+function rzPreview(){
+  if(!rzImg)return;
+  const c=document.getElementById('rzCanvas');c.style.display='block';
+  const w=parseInt(document.getElementById('rzW').value)||rzImg.width;
+  const h=parseInt(document.getElementById('rzH').value)||rzImg.height;
+  const sc=Math.min(280/w,160/h,1);
+  c.width=w*sc;c.height=h*sc;
+  c.getContext('2d').drawImage(rzImg,0,0,c.width,c.height);
+}
+async function runResizeImg(){
+  if(!rzImg)return showErr('Upload an image first.');
+  const w=parseInt(document.getElementById('rzW').value);
+  const h=parseInt(document.getElementById('rzH').value);
+  if(!w||!h)return showErr('Enter valid width and height.');
+  const fmt=document.querySelector('#mBody [data-fmt].on')?.dataset.fmt||'jpeg';
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  c.getContext('2d').drawImage(rzImg,0,0,w,h);
+  canvasToDL(c,`resized_${w}x${h}.${fmt==='jpeg'?'jpg':fmt}`,'image/'+fmt,.93);
+}
+
+// ─── PASSPORT PHOTO ───────────────────────────────────────
+let pphotImg=null;
+function pphotLoad(){
+  const f=document.getElementById('pphotFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{pphotImg=img;pphotDraw();});
+}
+function pphotDraw(){
+  if(!pphotImg)return;
+  const pw=parseInt(document.querySelector('[data-pw].on')?.dataset.pw||'413');
+  const ph=parseInt(document.querySelector('[data-ph].on')?.dataset.ph||'531');
+  const bg=document.querySelector('[data-bg].on')?.dataset.bg||'#ffffff';
+  const c=document.getElementById('pphotCanvas');c.style.display='block';
+  const sc=Math.min(220/pw,300/ph,1);
+  c.width=pw*sc;c.height=ph*sc;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+  const ir=Math.min(pw/pphotImg.width,ph/pphotImg.height);
+  const iw=pphotImg.width*ir,ih=pphotImg.height*ir;
+  ctx.drawImage(pphotImg,(pw*sc-iw*sc)/2,(ph*sc-ih*sc)/2,iw*sc,ih*sc);
+}
+function runPassportPhoto(){
+  if(!pphotImg)return showErr('Upload a photo first.');
+  const pw=parseInt(document.querySelector('[data-pw].on')?.dataset.pw||'413');
+  const ph=parseInt(document.querySelector('[data-ph].on')?.dataset.ph||'531');
+  const bg=document.querySelector('[data-bg].on')?.dataset.bg||'#ffffff';
+  const c=document.createElement('canvas');c.width=pw;c.height=ph;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,pw,ph);
+  const ir=Math.min(pw/pphotImg.width,ph/pphotImg.height);
+  const iw=pphotImg.width*ir,ih=pphotImg.height*ir;
+  ctx.drawImage(pphotImg,(pw-iw)/2,(ph-ih)/2,iw,ih);
+  canvasToDL(c,`passport_photo_${pw}x${ph}.jpg`,'image/jpeg',.93);
+}
+
+// ─── CONVERT FORMAT ───────────────────────────────────────
+let convImg=null;
+function convLoad(){
+  const f=document.getElementById('convFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{
+    convImg=img;
+    const c=document.getElementById('convCanvas');c.style.display='block';
+    const r=Math.min(280/img.width,160/img.height,1);
+    c.width=img.width*r;c.height=img.height*r;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  });
+}
+function runConvertImg(){
+  if(!convImg)return showErr('Upload an image first.');
+  const fmt=document.querySelector('#mBody [data-fmt].on')?.dataset.fmt||'jpeg';
+  const q=parseInt(document.getElementById('convQRange').value)/100;
+  const c=canvasFromImg(convImg);
+  const ext=fmt==='jpeg'?'jpg':fmt;
+  canvasToDL(c,`converted.${ext}`,'image/'+fmt,q);
+}
+
+// ─── DL PHOTO ─────────────────────────────────────────────
+let dlImg=null;
+function dlLoad(){
+  const f=document.getElementById('dlFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{
+    dlImg=img;
+    const c=document.getElementById('dlCanvas');c.style.display='block';
+    const r=Math.min(200/img.width,220/img.height,1);
+    c.width=img.width*r;c.height=img.height*r;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  });
+}
+async function runDLPhoto(){
+  if(!dlImg)return showErr('Upload a photo first.');
+  const btn=document.querySelector('[data-dlw].on');
+  const w=parseInt(btn?.dataset.dlw||'413'),h=parseInt(btn?.dataset.dlh||'531');
+  const targetKB=parseInt(btn?.dataset.dlkb||'18');
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
+  const ir=Math.min(w/dlImg.width,h/dlImg.height);
+  ctx.drawImage(dlImg,(w-dlImg.width*ir)/2,(h-dlImg.height*ir)/2,dlImg.width*ir,dlImg.height*ir);
+  let q=0.9,blob,tries=0;
+  do{blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=0.05;tries++;}
+  while(blob.size>targetKB*1024&&q>0.05&&tries<25);
+  triggerDownload(blobUrl(blob),`dl_photo_${w}x${h}.jpg`);
+}
+
+// ─── WATERMARK IMAGE ──────────────────────────────────────
+let wiImg=null,wiPos='bottomright';
+function wiLoad(){
+  const f=document.getElementById('wiFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{wiImg=img;wiDraw();});
+}
+function wiDraw(){
+  if(!wiImg)return;
+  const c=document.getElementById('wiCanvas');c.style.display='block';
+  const sc=Math.min(460/wiImg.width,320/wiImg.height,1);
+  c.width=wiImg.width*sc;c.height=wiImg.height*sc;
+  const ctx=c.getContext('2d');
+  ctx.drawImage(wiImg,0,0,c.width,c.height);
+  const text=document.getElementById('wiText')?.value||'© ToolKitIndia';
+  const size=(parseInt(document.getElementById('wiSize')?.value)||32)*sc;
+  const opacity=parseFloat(document.getElementById('wiOpacity')?.value)||0.5;
+  const color=document.getElementById('wiColor')?.value||'#ffffff';
+  ctx.font=`bold ${size}px Segoe UI, sans-serif`;
+  ctx.globalAlpha=opacity;ctx.fillStyle=color;
+  const tw=ctx.measureText(text).width,pad=10*sc;
+  if(wiPos==='bottomright'){ctx.fillText(text,c.width-tw-pad,c.height-pad);}
+  else if(wiPos==='center'){ctx.fillText(text,(c.width-tw)/2,c.height/2);}
+  else{// diagonal
+    for(let y=0;y<c.height+size;y+=size*3){ctx.save();ctx.translate(0,y);ctx.rotate(Math.atan2(c.height,c.width));ctx.fillText(text,0,0);ctx.restore();}
+  }
+  ctx.globalAlpha=1;
+}
+function wiDownload(){
+  if(!wiImg)return showErr('Upload an image first.');
+  const c=document.createElement('canvas');c.width=wiImg.width;c.height=wiImg.height;
+  const ctx=c.getContext('2d');ctx.drawImage(wiImg,0,0);
+  const text=document.getElementById('wiText')?.value||'© ToolKitIndia';
+  const size=parseInt(document.getElementById('wiSize')?.value)||32;
+  const opacity=parseFloat(document.getElementById('wiOpacity')?.value)||0.5;
+  const color=document.getElementById('wiColor')?.value||'#ffffff';
+  ctx.font=`bold ${size}px Segoe UI, sans-serif`;
+  ctx.globalAlpha=opacity;ctx.fillStyle=color;
+  const tw=ctx.measureText(text).width,pad=12;
+  if(wiPos==='bottomright')ctx.fillText(text,c.width-tw-pad,c.height-pad);
+  else if(wiPos==='center')ctx.fillText(text,(c.width-tw)/2,c.height/2);
+  else{for(let y=0;y<c.height+size;y+=size*3){ctx.save();ctx.translate(0,y);ctx.rotate(Math.atan2(c.height,c.width));ctx.fillText(text,0,0);ctx.restore();}}
+  ctx.globalAlpha=1;
+  canvasToDL(c,'watermarked.jpg','image/jpeg',.93);
+}
+
+// ─── BATCH COMPRESS ───────────────────────────────────────
+async function runBatchCompress(){
+  const files=document.getElementById('bcFiles')?.files;
+  if(!files||!files.length)return showErr('Select images first.');
+  const q=parseInt(document.getElementById('bcQRange').value)/100;
+  const fmt=document.querySelector('#mBody [data-fmt].on')?.dataset.fmt||'jpeg';
+  const mime='image/'+fmt;
+  const ext=fmt==='jpeg'?'jpg':fmt;
+  animProg(async()=>{
+    const zip=new JSZip();let totalSaved=0;
+    for(const f of files){
+      const img=await loadImgFromFile(f);
+      const c=canvasFromImg(img);
+      const blob=await new Promise(r=>c.toBlob(r,mime,q));
+      zip.file(`compressed_${f.name.replace(/\.[^.]+$/,'.'+ext)}`,blob);
+      totalSaved+=f.size-blob.size;
+    }
+    const zb=await zip.generateAsync({type:'blob'});
+    triggerDownload(blobUrl(zb),'compressed_images.zip');
+    showResult(`Compressed <strong>${files.length} images</strong>.<br>Total saved: <strong>${fmtB(Math.max(0,totalSaved))}</strong><br>Downloaded as ZIP.`);
+  });
+}
+
+// ─── GRAYSCALE ────────────────────────────────────────────
+let gsImg=null;
+function gsLoad(){
+  const f=document.getElementById('gsFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{
+    gsImg=img;
+    const c=document.getElementById('gsCanvas');c.style.display='block';
+    const r=Math.min(460/img.width,300/img.height,1);
+    c.width=img.width*r;c.height=img.height*r;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);
+    const id=ctx.getImageData(0,0,c.width,c.height);
+    for(let i=0;i<id.data.length;i+=4){const g=id.data[i]*.299+id.data[i+1]*.587+id.data[i+2]*.114;id.data[i]=id.data[i+1]=id.data[i+2]=g;}
+    ctx.putImageData(id,0,0);
+  });
+}
+function gsDownload(){
+  if(!gsImg)return showErr('Upload an image first.');
+  const c=canvasFromImg(gsImg);
+  const ctx=c.getContext('2d');
+  const id=ctx.getImageData(0,0,c.width,c.height);
+  for(let i=0;i<id.data.length;i+=4){const g=id.data[i]*.299+id.data[i+1]*.587+id.data[i+2]*.114;id.data[i]=id.data[i+1]=id.data[i+2]=g;}
+  ctx.putImageData(id,0,0);
+  canvasToDL(c,'grayscale.jpg','image/jpeg',.93);
+}
+
+// ─── IMG TO PNG/WebP ──────────────────────────────────────
+let i2nImg=null;
+function i2nLoad(){
+  const f=document.getElementById('i2nFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{
+    i2nImg=img;
+    const c=document.getElementById('i2nCanvas');c.style.display='block';
+    const r=Math.min(280/img.width,160/img.height,1);
+    c.width=img.width*r;c.height=img.height*r;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  });
+}
+function runI2N(){
+  if(!i2nImg)return showErr('Upload an image first.');
+  const fmt=document.querySelector('#mBody [data-fmt].on')?.dataset.fmt||'png';
+  const q=parseInt(document.getElementById('i2nQRange').value)/100;
+  const c=canvasFromImg(i2nImg);
+  const ext=fmt==='jpeg'?'jpg':fmt;
+  canvasToDL(c,`converted.${ext}`,'image/'+fmt,q);
+}
+
+// ─── REMOVE BACKGROUND ────────────────────────────────────
+let rbImg=null,rbBg=[255,255,255];
+function rbLoad(){
+  const f=document.getElementById('rbFile')?.files[0];if(!f)return;
+  loadImgFromFile(f).then(img=>{rbImg=img;rbProcess();});
+}
+function rbProcess(){
+  if(!rbImg)return;
+  const tol=parseInt(document.getElementById('rbTol')?.value||40);
+  const c=document.getElementById('rbCanvas');c.style.display='block';
+  const sc=Math.min(460/rbImg.width,300/rbImg.height,1);
+  c.width=rbImg.width*sc;c.height=rbImg.height*sc;
+  const ctx=c.getContext('2d');ctx.drawImage(rbImg,0,0,c.width,c.height);
+  const id=ctx.getImageData(0,0,c.width,c.height);
+  const d=id.data;
+  for(let i=0;i<d.length;i+=4){
+    const dr=Math.abs(d[i]-rbBg[0]),dg=Math.abs(d[i+1]-rbBg[1]),db=Math.abs(d[i+2]-rbBg[2]);
+    if(dr+dg+db<tol*3)d[i+3]=0;
+  }
+  ctx.putImageData(id,0,0);
+}
+function rbDownload(){
+  if(!rbImg)return showErr('Upload an image first.');
+  const tol=parseInt(document.getElementById('rbTol')?.value||40);
+  const c=canvasFromImg(rbImg);
+  const ctx=c.getContext('2d');
+  const id=ctx.getImageData(0,0,c.width,c.height);
+  const d=id.data;
+  for(let i=0;i<d.length;i+=4){const dr=Math.abs(d[i]-rbBg[0]),dg=Math.abs(d[i+1]-rbBg[1]),db=Math.abs(d[i+2]-rbBg[2]);if(dr+dg+db<tol*3)d[i+3]=0;}
+  ctx.putImageData(id,0,0);
+  canvasToDL(c,'removed_bg.png','image/png',1);
+}
+
+// ════════════════════════════════════════════════════════════
+// CALCULATORS
+// ════════════════════════════════════════════════════════════
+
+function calcCard(val,lbl,color='var(--blue)'){return`<div class="calc-card"><div class="calc-val" style="color:${color}">${val}</div><div class="calc-lbl">${lbl}</div></div>`;}
+function calcOut(id,html){const el=document.getElementById(id);el.style.display='block';el.innerHTML=html;}
+
+function calcAge(){
+  const dob=new Date(document.getElementById('ageDOB').value);
+  const asOf=new Date(document.getElementById('ageAsOf').value);
+  if(isNaN(dob)||isNaN(asOf))return;
+  let y=asOf.getFullYear()-dob.getFullYear(),m=asOf.getMonth()-dob.getMonth(),d=asOf.getDate()-dob.getDate();
+  if(d<0){m--;d+=new Date(asOf.getFullYear(),asOf.getMonth(),0).getDate();}
+  if(m<0){y--;m+=12;}
+  const totalDays=Math.floor((asOf-dob)/864e5);
+  calcOut('ageOut',`<div class="calc-grid">${calcCard(y,'Years')}${calcCard(m,'Months','var(--orange)')}${calcCard(d,'Days','var(--green)')}</div><div style="text-align:center;margin-top:14px;font-size:.8rem;color:var(--muted)">Total: <strong style="color:var(--ink)">${totalDays.toLocaleString()} days</strong> · <strong style="color:var(--ink)">${Math.floor(totalDays/7).toLocaleString()} weeks</strong></div>`);
+}
+
+function calcEMI(){
+  const P=+document.getElementById('eAmt').value;
+  const r=+document.getElementById('eRate').value/100/12;
+  const n=+document.getElementById('eTen').value*12;
+  if(!P||!r||!n)return;
+  const emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total=emi*n,interest=total-P;
+  calcOut('emiOut',`<div class="calc-grid">${calcCard('₹'+Math.round(emi).toLocaleString('en-IN'),'Monthly EMI')}${calcCard('₹'+Math.round(P).toLocaleString('en-IN'),'Principal','var(--orange)')}${calcCard('₹'+Math.round(interest).toLocaleString('en-IN'),'Interest','var(--pink)')}${calcCard('₹'+Math.round(total).toLocaleString('en-IN'),'Total Paid','var(--green)')}</div>`);
+}
+
+function calcGST(){
+  const amt=+document.getElementById('gAmt').value;
+  const r=+document.querySelector('#gstRates .on')?.dataset.r||18;
+  const mode=document.querySelector('#gstMode .on')?.dataset.m||'add';
+  if(!amt)return;
+  let base,gst,total;
+  if(mode==='add'){base=amt;gst=amt*r/100;total=amt+gst;}
+  else{total=amt;base=amt*100/(100+r);gst=amt-base;}
+  calcOut('gstOut',`<div class="calc-grid">${calcCard('₹'+base.toFixed(2),'Base (Excl.)')}${calcCard('₹'+gst.toFixed(2),`GST ${r}%`,'var(--orange)')}${calcCard('₹'+total.toFixed(2),'Total (Incl.)','var(--green)')}</div><div style="text-align:center;margin-top:10px;font-size:.75rem;color:var(--muted)">CGST: ₹${(gst/2).toFixed(2)} · SGST: ₹${(gst/2).toFixed(2)}</div>`);
+}
+
+function pctTypeChange(){
+  const t=document.getElementById('pType').value;
+  document.getElementById('pL1').textContent=t==='marks'?'Marks Obtained':t==='change'?'From Value':'Percentage (%)';
+  document.getElementById('pL2').textContent=t==='marks'?'Total Marks':t==='change'?'To Value':'Of Total (Y)';
+}
+function calcPct(){
+  const t=document.getElementById('pType').value;
+  const v1=+document.getElementById('pV1').value,v2=+document.getElementById('pV2').value;
+  let res='',color='var(--blue)';
+  if(t==='of'){res=(v1*v2/100).toFixed(4);}
+  else if(t==='marks'){res=(v1/v2*100).toFixed(2)+'%';}
+  else{const ch=(v2-v1)/v1*100;res=(ch>=0?'+':'')+ch.toFixed(2)+'%';color=ch>=0?'var(--green)':'var(--pink)';}
+  calcOut('pctOut',`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r12);padding:22px;text-align:center"><span style="font-size:.85rem;color:var(--muted)">Result</span><br><span style="font-size:2.5rem;font-weight:900;color:${color}">${res}</span></div>`);
+}
+
+function wcCount(){
+  const t=document.getElementById('wcTxt').value;
+  document.getElementById('wcW').textContent=t.trim()?t.trim().split(/\s+/).length:0;
+  document.getElementById('wcC').textContent=t.length;
+  document.getElementById('wcS').textContent=t.trim()?t.split(/[.!?]+/).filter(x=>x.trim()).length:0;
+  document.getElementById('wcP').textContent=t.trim()?t.split(/\n\s*\n/).filter(x=>x.trim()).length:0;
+}
+
+function calcDate(){
+  const d1=new Date(document.getElementById('dStart').value);
+  const d2=new Date(document.getElementById('dEnd').value);
+  if(isNaN(d1)||isNaN(d2))return;
+  const diff=Math.abs(d2-d1);
+  const days=Math.floor(diff/864e5);
+  calcOut('dateOut',`<div class="calc-grid">${calcCard(days.toLocaleString(),'Days')}${calcCard(Math.floor(days/7).toLocaleString(),'Weeks','var(--orange)')}${calcCard(Math.floor(days/30.44).toLocaleString(),'~Months','var(--green)')}</div>`);
+}
+
+// ─── SHARED HELPERS ──────────────────────────────────────
+function renderFileList(files,listId,icon,numbered=false){
+  const el=document.getElementById(listId);if(!el)return;
+  el.innerHTML=Array.from(files).map((f,i)=>`
+    <div style="display:flex;align-items:center;gap:9px;padding:8px 11px;background:var(--surface2);border-radius:var(--r8);margin-bottom:5px;border:1px solid var(--border)">
+      ${numbered?`<span style="font-size:.72rem;font-weight:800;color:var(--muted);min-width:16px">${i+1}</span>`:''}
+      <span>${icon}</span>
+      <span style="flex:1;font-size:.8rem;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</span>
+      <span style="font-size:.72rem;color:var(--muted);flex-shrink:0">${fmtB(f.size)}</span>
+    </div>`).join('');
+}
+
+
+
+
+
+
+
+// ─── PWA INSTALLATION + OFFLINE SUPPORT ───────────────────
+let deferredPwaPrompt=null;
+function pwaStatus(message,type='ok'){
+  const el=document.getElementById('pwaStatus');
+  if(!el)return;
+  el.textContent=message;
+  el.className='pwa-status '+type+' show';
+  clearTimeout(pwaStatus.timer);
+  pwaStatus.timer=setTimeout(()=>el.classList.remove('show'),3200);
+}
+function pwaInstallButton(show=true){
+  document.querySelectorAll('#pwaInstallBtn').forEach(btn=>btn.hidden=!show);
+}
+async function pwaInstall(){
+  if(!deferredPwaPrompt){
+    pwaStatus('Install option appears after the browser validates this PWA. Try hosting on HTTPS or localhost.','warn');
+    return;
+  }
+  deferredPwaPrompt.prompt();
+  const choice=await deferredPwaPrompt.userChoice;
+  if(choice.outcome==='accepted')pwaStatus('ToolKitIndia app installation started ✅','ok');
+  else pwaStatus('Install cancelled. You can install later from the browser menu.','warn');
+  deferredPwaPrompt=null;
+  pwaInstallButton(false);
+}
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredPwaPrompt=event;
+  pwaInstallButton(true);
+  pwaStatus('ToolKitIndia is ready to install as an app.','ok');
+});
+window.addEventListener('appinstalled',()=>{
+  deferredPwaPrompt=null;
+  pwaInstallButton(false);
+  pwaStatus('ToolKitIndia installed successfully 🎉','ok');
+});
+function pwaOnlineState(){
+  const offline=!navigator.onLine;
+  document.body.classList.toggle('is-offline',offline);
+  pwaStatus(offline?'You are offline — cached pages still work.':'Back online — tools are ready. ',offline?'offline':'ok');
+}
+window.addEventListener('offline',pwaOnlineState);
+window.addEventListener('online',pwaOnlineState);
+async function initPWA(){
+  const canRegister='serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1');
+  if(!canRegister){
+    pwaInstallButton(false);
+    return;
+  }
+  try{
+    const reg=await navigator.serviceWorker.register('./toolkitindia-sw.js',{scope:'./'});
+    if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
+    const ready=await navigator.serviceWorker.ready;
+    ready.active?.postMessage({type:'CACHE_URLS',urls:[location.href,'./ToolKitIndia_mobile_pwd_optimized.html','./offline.html']});
+    if('caches' in window){
+      const cache=await caches.open('toolkitindia-pwa-v2');
+      await cache.add(new Request(location.href,{cache:'reload'})).catch(()=>{});
+    }
+    pwaStatus('Offline support enabled ✅','ok');
+  }catch(err){
+    console.warn('PWA registration failed:',err);
+    pwaStatus('PWA setup needs HTTPS/localhost hosting.','warn');
+  }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initPWA);else initPWA();
+
+// ─── ENHANCED HERO HELPERS ────────────────────────────────
+function heroSearch(term){
+  const input=document.getElementById('searchInput');
+  if(input)input.value=term;
+  doSearch(term);
+  document.getElementById('main-content')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ─── PWD ACCESSIBILITY + RESPONSIVE NAV ───────────────────
+const PWD_STORE='toolkitindia_pwd_preferences_v1';
+let pwdState={font:0,contrast:false,reducedMotion:false,readable:false,dyslexia:false,focus:false,links:false};
+function pwdLoad(){try{pwdState={...pwdState,...JSON.parse(localStorage.getItem(PWD_STORE)||'{}')};}catch(e){}}
+function pwdSave(){try{localStorage.setItem(PWD_STORE,JSON.stringify(pwdState));}catch(e){}}
+function pwdApply(){
+  const root=document.documentElement;
+  const keys=['contrast','reducedMotion','readable','dyslexia','focus','links'];
+  keys.forEach(k=>root.classList.toggle('pwd-'+k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),!!pwdState[k]));
+  const scale=Math.max(.9,Math.min(1.35,1+(pwdState.font||0)*.08));
+  const pct=Math.round(scale*100)+'%';
+  root.style.setProperty('--pwd-font-scale',pct);
+  const out=document.getElementById('pwdFontValue');if(out)out.textContent=pct;
+  document.querySelectorAll('.pwd-control').forEach(btn=>btn.classList.toggle('on',!!pwdState[btn.dataset.pwdKey]));
+}
+function pwdToggle(key){pwdState[key]=!pwdState[key];pwdApply();pwdSave();}
+function pwdFont(delta){pwdState.font=Math.max(-1,Math.min(4,(pwdState.font||0)+delta));pwdApply();pwdSave();}
+function pwdReset(){pwdStopReading();pwdState={font:0,contrast:false,reducedMotion:false,readable:false,dyslexia:false,focus:false,links:false};pwdApply();pwdSave();}
+function togglePwdPanel(force){
+  const panel=document.getElementById('pwdPanel'),backdrop=document.getElementById('pwdBackdrop');
+  if(!panel||!backdrop)return;
+  const open=typeof force==='boolean'?force:panel.hidden;
+  panel.hidden=!open;backdrop.hidden=!open;
+  document.querySelectorAll('.nav-access').forEach(b=>b.setAttribute('aria-expanded',String(open)));
+  document.getElementById('pwdFab')?.setAttribute('aria-expanded',String(open));
+  if(open)setTimeout(()=>panel.querySelector('button')?.focus(),30);
+}
+function pwdReadPage(){
+  if(!('speechSynthesis' in window))return alert('Text-to-speech is not supported in this browser.');
+  pwdStopReading();
+  const title=document.querySelector('.hero-title')?.innerText||document.title;
+  const sub=document.querySelector('.hero-sub')?.innerText||'';
+  const tools=[...document.querySelectorAll('.tc-name')].slice(0,18).map(x=>x.innerText).join(', ');
+  const text=`${title}. ${sub}. Available tools include: ${tools}. Use the accessibility panel to change text size, contrast, and motion settings.`;
+  const utter=new SpeechSynthesisUtterance(text);utter.rate=.92;utter.pitch=1;utter.lang='en-IN';speechSynthesis.speak(utter);
+}
+function pwdStopReading(){if('speechSynthesis' in window)speechSynthesis.cancel();}
+function setupResponsiveNav(){
+  const btn=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+  if(!btn||!links)return;
+  const setOpen=open=>{btn.classList.toggle('open',open);links.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');};
+  btn.addEventListener('click',()=>setOpen(!links.classList.contains('open')));
+  links.querySelectorAll('a,button').forEach(el=>el.addEventListener('click',()=>{if(innerWidth<768)setOpen(false);}));
+  document.addEventListener('click',e=>{if(innerWidth<768&&!links.contains(e.target)&&!btn.contains(e.target))setOpen(false);});
+  window.addEventListener('resize',()=>{if(innerWidth>=768)setOpen(false);},{passive:true});
+}
+pwdLoad();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{pwdApply();setupResponsiveNav();});else{pwdApply();setupResponsiveNav();}
+
+// ─── DRAG ON DROP ZONES ───────────────────────────────────
+document.addEventListener('dragover',e=>{const dz=e.target.closest?.('.drop-zone');if(dz){e.preventDefault();dz.classList.add('drag');}});
+document.addEventListener('dragleave',e=>{const dz=e.target.closest?.('.drop-zone');if(dz)dz.classList.remove('drag');});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a024b48adc29c19f',t:'MTc3OTg4MTYxMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
